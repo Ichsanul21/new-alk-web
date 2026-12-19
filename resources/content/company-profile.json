@@ -1,0 +1,52 @@
+{
+    "name": "Alenkosa",
+    "tagline": "Tech Development & Intelligence Company",
+    "intro": "Alenkosa tidak sekadar membuat software, kami membangun sistem yang 'berpikir'. Dengan integrasi IoT dan AI, kami mengubah tumpukan data menjadi prediksi akurat. Dari enterprise hingga instansi publik, kami merancang teknologi yang tidak hanya efisien, tapi juga tangguh menghadapi masa depan. Kami adalah mitra diskusi yang santai, namun tanpa kompromi soal kualitas dan dampak nyata bagi bisnis Anda.",
+    "vision": "Menjadi motor penggerak inovasi teknologi, dengan fokus pada pengembangan scalable products yang mentransformasi industri dan menciptakan nilai ekonomi berkelanjutan di Indonesia.",
+    "values": [
+        "Innovation",
+        "Scalability",
+        "Data-Driven"
+    ],
+    "mission": [
+        "Menciptakan dan mengomersialkan Intelligent Products yang didukung AI/ML, IoT dan real-time data analytics untuk solusi bisnis.",
+        "Mengimplementasikan Smart Infrastructure dan Intelligent Systems berskala besar yang efisien, andal, dan future-proof bagi klien enterprise dan institusi publik.",
+        "Membangun kemitraan strategis dan tim ahli yang berkomitmen pada continuous innovation, data security, dan dampak nyata bagi pertumbuhan bisnis."
+    ],
+    "pillars": [
+        {
+            "title": "Intelligent Product & Software Development",
+            "body": "Kami mengembangkan produk AI/ML dan Intelligent Systems. Kami merancang software enterprise (CRM, ERP, Geo-Spatial) yang scalable dan didukung real-time data analytics."
+        },
+        {
+            "title": "Smart Infrastructure & IoT Solutions",
+            "body": "Kami merancang dan mengintegrasikan Smart System (IoT, Sensor) dan Infrastructure yang canggih untuk mengumpulkan data, meningkatkan keamanan, dan mengoptimalkan efisiensi operasional."
+        },
+        {
+            "title": "Digital Media Strategy & Communication",
+            "body": "Kami memproduksi konten visual dan strategi media digital yang terukur, bertujuan untuk memperkuat brand positioning dan mengomunikasikan nilai intelligent products klien Anda."
+        }
+    ],
+    "services": [
+        {
+            "title": "Intelligent Software & Data Development",
+            "body": "Kami mengembangkan platform dan sistem cerdas (web, mobile, dashboard interaktif) yang didukung oleh data analytics, machine learning, dan Artificial Intelligence (AI), dirancang untuk scale dan efisiensi operasional."
+        },
+        {
+            "title": "Smart Infrastructure & IoT Solutions",
+            "body": "Kami menangani perencanaan, instalasi sensor IoT, network integration, hingga maintenance Smart Systems. Urusan infrastruktur yang andal dan future-proof kami tangani."
+        },
+        {
+            "title": "Digital Media Strategy & Visualization",
+            "body": "Kami membantu produksi konten visual strategis seperti Product Demo video, Company Profile yang impactful, dan data visualization yang mendukung komunikasi brand intelligence Anda."
+        },
+        {
+            "title": "Performance-Driven Social Management",
+            "body": "Kami mengelola media sosial dengan strategi yang terukur, mulai dari kreasi konten hingga campaign digital, semua didukung oleh analisis performa dan data tren terbaru."
+        }
+    ],
+    "contact": {
+        "whatsapp": "+62 812-5807-0694",
+        "whatsapp_url": "https://wa.me/6281258070694"
+    }
+}
