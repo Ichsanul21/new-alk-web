@@ -1,5 +1,9 @@
 import './bootstrap';
 
+if (document.querySelector('[data-wysiwyg]')) {
+    import('./wysiwyg').then(({ initWysiwyg }) => initWysiwyg());
+}
+
 const anchorMap = {
     tentang: 'about',
     arah: 'direction',

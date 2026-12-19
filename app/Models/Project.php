@@ -24,6 +24,7 @@ class Project extends Model
         'cover_path',
         'cover_alt',
         'project_url',
+        'project_url_secondary',
         'completed_at',
         'published_at',
         'is_featured',

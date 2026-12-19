@@ -51,6 +51,17 @@
                     {{ $project->t('summary') }}
                 </p>
 
+                @if ($project->project_url || $project->project_url_secondary)
+                    <div class="mt-6 flex flex-wrap gap-3" data-reveal="up" style="--reveal-delay: 140ms">
+                        @if ($project->project_url)
+                            <a href="{{ $project->project_url }}" target="_blank" rel="noopener" class="btn-primary">{{ __('site.case_study.visit') }}</a>
+                        @endif
+                        @if ($project->project_url_secondary)
+                            <a href="{{ $project->project_url_secondary }}" target="_blank" rel="noopener" class="btn-secondary">{{ __('site.case_study.visit_secondary') }}</a>
+                        @endif
+                    </div>
+                @endif
+
                 <dl class="mt-8 grid gap-4 border-y border-ink/10 py-5 sm:grid-cols-3" data-reveal="up" style="--reveal-delay: 160ms">
                     @if ($project->client)
                         <div>

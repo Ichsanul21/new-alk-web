@@ -263,6 +263,25 @@ class AdminTest extends TestCase
         $this->assertSame('noindex,nofollow', $project->robots);
     }
 
+    public function test_admin_can_save_secondary_project_url(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin);
+
+        Livewire::test(ProjectForm::class)
+            ->set('title_id', 'Proyek Dua URL')
+            ->set('title_en', 'Two URL Project')
+            ->set('project_url', 'https://example.com/utama')
+            ->set('project_url_secondary', 'https://example.com/kedua')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $project = Project::where('slug', 'proyek-dua-url')->firstOrFail();
+
+        $this->assertSame('https://example.com/utama', $project->project_url);
+        $this->assertSame('https://example.com/kedua', $project->project_url_secondary);
+    }
+
     public function test_admin_can_create_an_article(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);

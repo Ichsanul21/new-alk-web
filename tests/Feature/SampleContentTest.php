@@ -20,12 +20,12 @@ class SampleContentTest extends TestCase
         $this->seed();
     }
 
-    public function test_sample_seeder_creates_projects_articles_and_gallery(): void
+    public function test_sample_seeder_creates_articles_only(): void
     {
-        $this->assertSame(3, Project::count());
+        $this->assertSame(19, Project::count());
         $this->assertSame(3, Article::count());
-        $this->assertSame(6, ProjectImage::count());
-        $this->assertTrue(Project::query()->where('is_sample', true)->exists());
+        $this->assertSame(0, ProjectImage::count());
+        $this->assertFalse(Project::query()->where('is_sample', true)->exists());
         $this->assertTrue(Article::query()->where('is_sample', true)->exists());
         $this->assertNotNull(Article::query()->first()->author_id);
     }
@@ -35,9 +35,9 @@ class SampleContentTest extends TestCase
         $this->seed(SampleContentSeeder::class);
         $this->seed(SampleContentSeeder::class);
 
-        $this->assertSame(3, Project::count());
+        $this->assertSame(19, Project::count());
         $this->assertSame(3, Article::count());
-        $this->assertSame(6, ProjectImage::count());
+        $this->assertSame(0, ProjectImage::count());
     }
 
     public function test_category_pages_render_in_both_locales(): void
@@ -53,18 +53,18 @@ class SampleContentTest extends TestCase
         $this->get('/artikel/kategori/tidak-ada')->assertNotFound();
     }
 
-    public function test_sample_detail_pages_are_noindex(): void
+    public function test_sample_article_is_noindex_and_real_project_is_indexable(): void
     {
         $this->get('/artikel/dashboard-yang-berhenti-dibuka')
             ->assertOk()
             ->assertSee('noindex,nofollow');
 
-        $this->get('/portofolio/dashboard-operasional')
+        $this->get('/portofolio/erp-syukur-bersaudara')
             ->assertOk()
-            ->assertSee('noindex,nofollow');
+            ->assertSee('index,follow,max-image-preview:large');
     }
 
-    public function test_sample_content_is_not_in_feed_or_llms(): void
+    public function test_sample_article_is_not_in_feed_or_llms_but_real_project_is(): void
     {
         $this->get('/feed.xml')
             ->assertOk()
@@ -72,7 +72,8 @@ class SampleContentTest extends TestCase
 
         $this->get('/llms.txt')
             ->assertOk()
+            ->assertSee('ERP Syukur Bersaudara')
             ->assertSee('No published articles yet.')
-            ->assertSee('No published case studies yet.');
+            ->assertDontSee('No published case studies yet.');
     }
 }

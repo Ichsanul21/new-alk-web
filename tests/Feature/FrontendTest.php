@@ -36,7 +36,7 @@ class FrontendTest extends TestCase
             ->assertSee('Yang kami bangun')
             ->assertSee('Proyek kami')
             ->assertSee('Contoh sistem dan antarmuka yang menunjukkan cara kami membangun.')
-            ->assertSee('Dashboard operasional')
+            ->assertSee('ERP Syukur Bersaudara')
             ->assertSee('Dashboard yang berhenti dibuka')
             ->assertSee('Mari bicara.')
             ->assertSee('clients-strip-heading', false)
@@ -54,7 +54,7 @@ class FrontendTest extends TestCase
             ->assertSee('We start with diagnosis')
             ->assertSee('What we build')
             ->assertSee('Examples of systems and interfaces that show how we build.')
-            ->assertSee('Operations dashboard')
+            ->assertSee('ERP Syukur Bersaudara')
             ->assertSee('The dashboard nobody opens')
             ->assertSee('id="about"', false)
             ->assertSee('id="contact"', false);
@@ -62,7 +62,7 @@ class FrontendTest extends TestCase
 
     public function test_public_pages_render(): void
     {
-        $this->get('/portofolio')->assertOk()->assertSee('Proyek kami')->assertSee('Dashboard operasional');
+        $this->get('/portofolio')->assertOk()->assertSee('Proyek kami')->assertSee('ERP Syukur Bersaudara');
         $this->get('/artikel')->assertOk()->assertSee('Catatan dari lapangan')->assertSee('Dashboard yang berhenti dibuka');
         $this->get('/klien')->assertOk()->assertSee('Samsung');
         $this->get('/kebijakan-privasi')->assertOk()->assertSee('Kebijakan Privasi');
@@ -92,6 +92,31 @@ class FrontendTest extends TestCase
         $this->get('/en/work/'.$project->slug_en)
             ->assertOk()
             ->assertSee('Monitoring system');
+    }
+
+    public function test_project_detail_shows_external_project_links(): void
+    {
+        $project = Project::create([
+            'slug' => 'sistem-dua-tautan',
+            'slug_en' => 'two-link-system',
+            'title' => ['id' => 'Sistem dua tautan', 'en' => 'Two-link system'],
+            'summary' => ['id' => 'Ringkasan proyek.', 'en' => 'Project summary.'],
+            'project_url' => 'https://example.com/satu',
+            'project_url_secondary' => 'https://example.com/dua',
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get('/portofolio/'.$project->slug)
+            ->assertOk()
+            ->assertSee('Kunjungi proyek')
+            ->assertSee('href="https://example.com/satu"', false)
+            ->assertSee('href="https://example.com/dua"', false);
+
+        $this->get('/en/work/'.$project->slug_en)
+            ->assertOk()
+            ->assertSee('Visit project')
+            ->assertSee('href="https://example.com/satu"', false)
+            ->assertSee('href="https://example.com/dua"', false);
     }
 
     public function test_article_detail_page_renders(): void
@@ -241,18 +266,21 @@ class FrontendTest extends TestCase
         $this->get('/sitemaps/projects.xml')
             ->assertOk()
             ->assertSee('<urlset', false)
+            ->assertSee('erp-syukur-bersaudara')
             ->assertDontSee('dashboard-operasional');
 
         $this->get('/llms.txt')
             ->assertOk()
             ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
             ->assertSee('# Alenkosa')
+            ->assertSee('ERP Syukur Bersaudara')
             ->assertSee('No published articles yet.');
 
         $this->get('/llms-full.txt')
             ->assertOk()
             ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
             ->assertSee('# Alenkosa Full Content')
+            ->assertSee('ERP Syukur Bersaudara')
             ->assertSee('No published articles yet.');
 
         $this->get('/robots.txt')
@@ -341,5 +369,22 @@ class FrontendTest extends TestCase
         $this->actingAs($admin)->get('/admin/redirects')->assertOk();
         $this->actingAs($admin)->get('/admin/settings')->assertOk();
         $this->actingAs($admin)->get('/admin/profile')->assertOk();
+    }
+
+    public function test_admin_content_forms_hide_slug_and_seo_by_default(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        foreach (['/admin/articles/create', '/admin/projects/create'] as $url) {
+            $this->actingAs($admin)->get($url)
+                ->assertOk()
+                ->assertSee('Slug otomatis dari judul.')
+                ->assertSee('Diisi otomatis saat simpan.')
+                ->assertSee('Ubah manual')
+                ->assertSee('x-show="manualSlug"', false)
+                ->assertSee('x-show="manualSeo"', false)
+                ->assertSee('data-wysiwyg-input="body_id"', false)
+                ->assertSee('data-wysiwyg-input="body_en"', false);
+        }
     }
 }

@@ -1,4 +1,4 @@
-<div class="space-y-6" x-data="{ tab: 'id' }">
+<div class="space-y-6" x-data="{ tab: 'id', manualSlug: false, manualSeo: false }">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
             <a href="{{ route('admin.projects.index') }}" class="text-xs font-semibold text-slate hover:text-primary">Kembali ke portofolio</a>
@@ -56,8 +56,8 @@
                         <textarea id="summary_id" wire:model="summary_id" rows="3" class="form-input"></textarea>
                         @error('summary_id') <p class="form-error">{{ $message }}</p> @enderror
 
-                        <label for="body_id" class="mb-2 mt-5 block text-sm font-semibold text-ink">Studi kasus (ID, Markdown)</label>
-                        <textarea id="body_id" wire:model="body_id" rows="14" class="form-input font-mono text-xs"></textarea>
+                        <label for="body_id" class="mb-2 mt-5 block text-sm font-semibold text-ink">Studi kasus (ID)</label>
+                        <x-admin.wysiwyg id="body_id" model="body_id" :value="$body_id" />
                         @error('body_id') <p class="form-error">{{ $message }}</p> @enderror
 
                         <label for="ai_summary_id" class="mb-2 mt-5 block text-sm font-semibold text-ink">Ringkasan AI (ID)</label>
@@ -73,8 +73,8 @@
                         <textarea id="summary_en" wire:model="summary_en" rows="3" class="form-input"></textarea>
                         @error('summary_en') <p class="form-error">{{ $message }}</p> @enderror
 
-                        <label for="body_en" class="mb-2 mt-5 block text-sm font-semibold text-ink">Studi kasus (EN, Markdown)</label>
-                        <textarea id="body_en" wire:model="body_en" rows="14" class="form-input font-mono text-xs"></textarea>
+                        <label for="body_en" class="mb-2 mt-5 block text-sm font-semibold text-ink">Studi kasus (EN)</label>
+                        <x-admin.wysiwyg id="body_en" model="body_en" :value="$body_en" />
                         @error('body_en') <p class="form-error">{{ $message }}</p> @enderror
 
                         <label for="ai_summary_en" class="mb-2 mt-5 block text-sm font-semibold text-ink">Ringkasan AI (EN)</label>
@@ -102,6 +102,11 @@
                         @error('project_url') <p class="form-error">{{ $message }}</p> @enderror
                     </div>
                     <div>
+                        <label for="project_url_secondary" class="mb-2 block text-sm font-semibold text-ink">URL proyek kedua</label>
+                        <input id="project_url_secondary" type="url" wire:model="project_url_secondary" placeholder="https://" class="form-input">
+                        @error('project_url_secondary') <p class="form-error">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
                         <label for="completed_at" class="mb-2 block text-sm font-semibold text-ink">Tanggal selesai</label>
                         <input id="completed_at" type="date" wire:model="completed_at" class="form-input">
                     </div>
@@ -109,6 +114,14 @@
                         <label for="sort_order" class="mb-2 block text-sm font-semibold text-ink">Urutan</label>
                         <input id="sort_order" type="number" min="0" wire:model="sort_order" class="form-input">
                     </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink/10 bg-page px-4 py-3">
+                    <p class="text-xs text-slate">Slug otomatis dari judul.</p>
+                    <button type="button" @click="manualSlug = !manualSlug" :aria-expanded="manualSlug.toString()" class="text-xs font-semibold text-primary hover:underline" x-text="manualSlug ? 'Tutup' : 'Ubah manual'"></button>
+                </div>
+
+                <div x-show="manualSlug" x-cloak class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                         <label for="slug" class="mb-2 block text-sm font-semibold text-ink">Slug ID</label>
                         <input id="slug" type="text" wire:model.blur="slug" placeholder="otomatis dari judul" class="form-input">
@@ -123,8 +136,12 @@
             </div>
 
             <div class="rounded-2xl border border-ink/10 bg-white p-5">
-                <h2 class="font-display text-lg font-semibold text-ink">SEO dan schema</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="font-display text-lg font-semibold text-ink">SEO dan schema</h2>
+                    <button type="button" @click="manualSeo = !manualSeo" :aria-expanded="manualSeo.toString()" class="text-xs font-semibold text-primary hover:underline" x-text="manualSeo ? 'Tutup' : 'Ubah manual'"></button>
+                </div>
+                <p x-show="!manualSeo" class="mt-2 text-xs text-slate">Diisi otomatis saat simpan.</p>
+                <div x-show="manualSeo" x-cloak class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                         <label for="meta_title_id" class="mb-2 block text-sm font-semibold text-ink">Meta title ID</label>
                         <input id="meta_title_id" type="text" wire:model="meta_title_id" maxlength="60" class="form-input">

@@ -167,6 +167,8 @@ return [
         'year' => 'Year',
         'scope' => 'Scope',
         'read' => 'Read the case study',
+        'visit' => 'Visit project',
+        'visit_secondary' => 'Open second link',
         'cta_heading' => 'Working on something similar?',
         'cta_button' => 'Start a conversation',
         'empty' => 'A featured case study is being prepared.',

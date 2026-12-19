@@ -23,7 +23,7 @@ class HomeController extends Controller
         $values = CoreValue::ordered()->get();
         $missions = Mission::ordered()->get();
 
-        $projects = Project::published()->ordered()->take(3)->get();
+        $projects = Project::published()->orderByDesc('is_featured')->ordered()->take(3)->get();
         $articles = Article::published()->ordered()->take(3)->get();
 
         $description = $settings?->t('meta_description') ?: __('site.meta.home_description');

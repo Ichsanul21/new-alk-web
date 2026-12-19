@@ -55,6 +55,8 @@ class ProjectForm extends Component
 
     public string $project_url = '';
 
+    public string $project_url_secondary = '';
+
     public string $completed_at = '';
 
     public string $published_at = '';
@@ -108,6 +110,7 @@ class ProjectForm extends Component
         $this->meta_description_id = $project->t('meta_description', 'id') ?? '';
         $this->meta_description_en = $project->t('meta_description', 'en') ?? '';
         $this->project_url = $project->project_url ?? '';
+        $this->project_url_secondary = $project->project_url_secondary ?? '';
         $this->completed_at = $project->completed_at?->format('Y-m-d') ?? '';
         $this->published_at = $project->published_at?->format('Y-m-d\TH:i') ?? '';
         $this->icon = $project->icon ?: 'work';
@@ -168,6 +171,7 @@ class ProjectForm extends Component
             'body_en' => ['nullable', 'string'],
             'client_id' => ['nullable', 'integer', 'exists:clients,id'],
             'project_url' => ['nullable', 'url', 'max:255'],
+            'project_url_secondary' => ['nullable', 'url', 'max:255'],
             'completed_at' => ['nullable', 'date'],
             'published_at' => ['nullable', 'date'],
             'cover' => ['nullable', 'image', 'max:6144'],
@@ -228,6 +232,7 @@ class ProjectForm extends Component
             'meta_title' => ['id' => $this->meta_title_id, 'en' => $this->meta_title_en],
             'meta_description' => ['id' => $this->meta_description_id, 'en' => $this->meta_description_en],
             'project_url' => $this->project_url ?: null,
+            'project_url_secondary' => $this->project_url_secondary ?: null,
             'completed_at' => $this->completed_at ?: null,
             'published_at' => $this->published_at ? Carbon::parse($this->published_at) : null,
             'is_featured' => $this->is_featured,

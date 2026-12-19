@@ -167,6 +167,8 @@ return [
         'year' => 'Tahun',
         'scope' => 'Lingkup',
         'read' => 'Baca studi kasus',
+        'visit' => 'Kunjungi proyek',
+        'visit_secondary' => 'Buka tautan kedua',
         'cta_heading' => 'Punya tantangan serupa?',
         'cta_button' => 'Mulai diskusi',
         'empty' => 'Studi kasus pilihan sedang disiapkan.',
