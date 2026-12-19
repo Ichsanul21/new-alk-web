@@ -47,6 +47,15 @@ class AdminTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_authenticated_admin_visiting_login_is_redirected_to_dashboard(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)
+            ->get('/admin/login')
+            ->assertRedirect(route('admin.dashboard'));
+    }
+
     public function test_non_admin_cannot_log_in(): void
     {
         User::factory()->create([
