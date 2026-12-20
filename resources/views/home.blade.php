@@ -5,7 +5,7 @@
         :title="$settings?->t('meta_title') ?: __('site.meta.home_title')"
         :description="$settings?->t('meta_description') ?: __('site.meta.home_description')"
         :canonical="lroute('home')"
-        :image="$settings?->og_image ? media_url($settings->og_image) : asset('images/og-alenkosa.png')"
+        :image="$settings?->og_image ? media_url($settings->og_image) : asset('images/brand/alenkosa-mark.png')"
         :alternates="locale_alternates('home')"
         :schema="$schema"
     />

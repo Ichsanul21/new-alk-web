@@ -2,7 +2,7 @@
 
 @php
     $seoTitle = $project->t('meta_title') ?: $project->t('title').' | Alenkosa';
-    $seoImage = $project->og_image ? media_url($project->og_image) : ($project->cover_path ? media_url($project->cover_path) : asset('images/og-alenkosa.png'));
+    $seoImage = $project->og_image ? media_url($project->og_image) : ($project->cover_path ? media_url($project->cover_path) : asset('images/brand/alenkosa-mark.png'));
 @endphp
 
 @push('head')

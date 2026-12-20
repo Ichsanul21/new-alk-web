@@ -13,6 +13,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000AA5">
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/alenkosa-mark.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/brand/alenkosa-mark.png') }}">
     <script>
         document.documentElement.classList.add('js');
         window.setTimeout(function () {

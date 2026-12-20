@@ -2,7 +2,7 @@
     'title' => config('app.name'),
     'description' => '',
     'canonical' => url()->current(),
-    'image' => asset('images/og-alenkosa.png'),
+    'image' => asset('images/brand/alenkosa-mark.png'),
     'robots' => 'index,follow,max-image-preview:large',
     'type' => 'website',
     'schema' => null,

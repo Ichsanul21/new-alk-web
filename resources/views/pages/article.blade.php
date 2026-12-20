@@ -2,7 +2,7 @@
 
 @php
     $seoTitle = $article->t('meta_title') ?: $article->t('title').' | Alenkosa';
-    $seoImage = $article->og_image ? media_url($article->og_image) : ($article->cover_path ? media_url($article->cover_path) : asset('images/og-alenkosa.png'));
+    $seoImage = $article->og_image ? media_url($article->og_image) : ($article->cover_path ? media_url($article->cover_path) : asset('images/brand/alenkosa-mark.png'));
 
     $words = str_word_count(strip_tags((string) $article->t('body')));
     $minutes = max(1, (int) ceil($words / 200));

@@ -43,7 +43,7 @@ class CompanyContentSeeder extends Seeder
             'footer_tagline' => ['id' => $id('footer.tagline'), 'en' => $en('footer.tagline')],
             'meta_title' => ['id' => $id('meta.home_title'), 'en' => $en('meta.home_title')],
             'meta_description' => ['id' => $id('meta.home_description'), 'en' => $en('meta.home_description')],
-            'og_image' => 'images/og-alenkosa.png',
+            'og_image' => 'brand/alenkosa-mark.png',
             'ai_crawler_policy' => 'allow_all',
         ]);
 
