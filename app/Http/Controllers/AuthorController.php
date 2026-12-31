@@ -16,6 +16,7 @@ class AuthorController extends Controller
             ->firstOrFail();
 
         $articles = Article::published()
+            ->with('category')
             ->where('author_id', $author->id)
             ->ordered()
             ->get();

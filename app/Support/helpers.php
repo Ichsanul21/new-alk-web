@@ -61,11 +61,24 @@ if (! function_exists('section_id')) {
 if (! function_exists('site_setting')) {
     function site_setting(): ?SiteSetting
     {
+        $cached = app()->bound('site.setting.cache') ? app('site.setting.cache') : null;
+
+        if (is_array($cached) && ($cached['resolved'] ?? false)) {
+            return $cached['value'];
+        }
+
         try {
-            return SiteSetting::query()->first();
+            $setting = SiteSetting::query()->first();
         } catch (Throwable) {
             return null;
         }
+
+        app()->instance('site.setting.cache', [
+            'resolved' => true,
+            'value' => $setting,
+        ]);
+
+        return $setting;
     }
 }
 
@@ -87,6 +100,85 @@ if (! function_exists('media_url')) {
         }
 
         return asset('images/'.$path);
+    }
+}
+
+if (! function_exists('image_asset')) {
+    function image_asset(?string $path): array
+    {
+        static $cache = [];
+
+        $cacheKey = (string) $path;
+
+        if (isset($cache[$cacheKey])) {
+            return $cache[$cacheKey];
+        }
+
+        $src = media_url($path);
+        $webp = null;
+        $width = null;
+        $height = null;
+        $exists = $path && (str_starts_with($path, 'http://') || str_starts_with($path, 'https://'));
+
+        if ($path && ! str_starts_with($path, 'http://') && ! str_starts_with($path, 'https://')) {
+            $relative = ltrim($path, '/');
+
+            if (str_starts_with($relative, 'images/')) {
+                $relative = substr($relative, 7);
+            }
+
+            $absolute = public_path('images/'.$relative);
+
+            if (is_file($absolute)) {
+                $exists = true;
+                $size = @getimagesize($absolute);
+
+                if ($size) {
+                    $width = $size[0];
+                    $height = $size[1];
+                }
+
+                $info = pathinfo($relative);
+                $extension = strtolower($info['extension'] ?? '');
+
+                if ($extension !== '' && $extension !== 'webp') {
+                    $webpRelative = ($info['dirname'] === '.' ? '' : $info['dirname'].'/')
+                        .$info['filename'].'.webp';
+
+                    if (is_file(public_path('images/'.$webpRelative))) {
+                        $webp = media_url($webpRelative);
+                    }
+                }
+            }
+        }
+
+        return $cache[$cacheKey] = [
+            'src' => $src,
+            'exists' => $exists,
+            'webp' => $webp,
+            'width' => $width,
+            'height' => $height,
+        ];
+    }
+}
+
+if (! function_exists('client_initials')) {
+    function client_initials(?string $name): string
+    {
+        $words = preg_split('/\s+/', trim((string) $name)) ?: [];
+        $words = array_values(array_filter(
+            $words,
+            fn (string $word): bool => ! in_array(strtolower(rtrim($word, '.')), ['pt', 'cv', 'tbk'], true),
+        ));
+
+        if ($words === []) {
+            return '?';
+        }
+
+        return implode('', array_map(
+            fn (string $word): string => mb_strtoupper(mb_substr($word, 0, 1)),
+            array_slice($words, 0, 2),
+        ));
     }
 }
 
@@ -243,6 +335,12 @@ if (! function_exists('current_locale_is_en')) {
 if (! function_exists('locale_switch_urls')) {
     function locale_switch_urls(): array
     {
+        $cached = request()->attributes->get('locale_switch_urls');
+
+        if (is_array($cached)) {
+            return $cached;
+        }
+
         $route = request()->route();
         $name = $route?->getName() ?? 'home';
         $base = str_starts_with($name, 'en.') ? substr($name, 3) : $name;

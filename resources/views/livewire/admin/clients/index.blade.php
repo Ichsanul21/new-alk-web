@@ -83,10 +83,10 @@
                             <tr wire:key="client-{{ $client->id }}">
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-3">
-                                        <img src="{{ media_url($client->logo_path) }}" alt="" class="h-6 w-auto max-w-[80px] object-contain">
+                                        <x-client-logo :client="$client" variant="admin" />
                                         <div>
                                             <p class="font-semibold text-ink">{{ $client->name }}</p>
-                                            <p class="text-xs text-slate">{{ $client->logo_path }}</p>
+                                            <p class="text-xs text-slate">{{ $client->logo_path ?: 'Belum ada logo' }}</p>
                                         </div>
                                     </div>
                                 </td>

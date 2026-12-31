@@ -26,6 +26,7 @@ class ProjectController extends Controller
 
     private function renderProject(Project $project, bool $preview = false): View
     {
+        $project->loadMissing(['client', 'images']);
         $bodyHtml = $project->t('body_html');
 
         if (! $bodyHtml) {
@@ -34,6 +35,7 @@ class ProjectController extends Controller
         }
 
         $related = Project::published()
+            ->with('client')
             ->whereKeyNot($project->id)
             ->ordered()
             ->take(3)
@@ -44,6 +46,10 @@ class ProjectController extends Controller
         $canonical = $preview ? url()->current() : project_url($project);
         $robots = $preview ? 'noindex,nofollow' : ($project->robots ?: 'index,follow,max-image-preview:large');
         $alternates = $preview ? [] : project_alternates($project);
+
+        if (! $preview) {
+            request()->attributes->set('locale_switch_urls', $alternates);
+        }
 
         $schema = [
             '@context' => 'https://schema.org',

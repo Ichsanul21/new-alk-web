@@ -10,7 +10,7 @@
 </head>
 <body class="flex min-h-screen items-center justify-center bg-page px-4">
     <div class="w-full max-w-md rounded-2xl border border-ink/10 bg-white p-8 shadow-[0_18px_50px_rgba(0,10,165,0.08)]">
-        <img src="{{ asset('images/brand/alenkosa-wordmark.png') }}" alt="Alenkosa" class="h-7 w-auto">
+        <img src="{{ asset('images/brand/alenkosa-wordmark.webp') }}" alt="Alenkosa" class="h-7 w-auto" width="664" height="176" decoding="async">
         <h1 class="mt-8 font-display text-3xl font-semibold text-ink">Masuk ke panel</h1>
         <p class="mt-2 text-sm text-slate">Kelola konten, portofolio, dan pesan.</p>
 

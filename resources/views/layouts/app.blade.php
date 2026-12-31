@@ -25,7 +25,9 @@
     </script>
     @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
+    @hasSection('livewire-assets')
+        @livewireStyles
+    @endif
 </head>
 <body class="min-h-screen antialiased">
     <a href="#main" class="sr-only z-50 bg-primary px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
@@ -40,7 +42,9 @@
 
     <x-site-footer />
 
-    @livewireScripts
+    @hasSection('livewire-assets')
+        @livewireScripts
+    @endif
     @stack('scripts')
 </body>
 </html>

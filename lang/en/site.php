@@ -9,7 +9,7 @@ return [
         'insights_title' => 'Insights | Alenkosa',
         'insights_description' => 'Alenkosa notes on software, data, IoT, and the systems teams use every day.',
         'clients_title' => 'Clients | Alenkosa',
-        'clients_description' => 'Client logos and names from Alenkosa work across public sector, energy, banking, manufacturing, media, and education.',
+        'clients_description' => 'Client logos and names from regional governments, public institutions, companies, and educational institutions.',
         'privacy_title' => 'Privacy Policy | Alenkosa',
         'privacy_description' => 'How Alenkosa collects, uses, and stores data from the contact form.',
         'og_alt' => 'Alenkosa, IT consultancy for software, IoT, and AI',
@@ -140,10 +140,10 @@ return [
     'clients' => [
         'eyebrow' => 'Clients',
         'heading' => 'Trusted by',
-        'intro' => 'From ministries and public institutions to energy, banking, manufacturing, media, and education companies.',
+        'intro' => 'From regional governments and public institutions to companies and educational institutions.',
         'cta' => 'See all clients',
         'page_heading' => 'Trusted by',
-        'page_intro' => 'From ministries and public institutions to energy, banking, manufacturing, media, and education companies.',
+        'page_intro' => 'From regional governments and public institutions to companies and educational institutions.',
     ],
     'work' => [
         'eyebrow' => 'Work',

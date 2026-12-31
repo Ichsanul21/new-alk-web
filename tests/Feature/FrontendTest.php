@@ -11,6 +11,7 @@ use App\Models\Redirect;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Livewire\Livewire;
@@ -64,11 +65,11 @@ class FrontendTest extends TestCase
     {
         $this->get('/portofolio')->assertOk()->assertSee('Proyek kami')->assertSee('ERP Syukur Bersaudara');
         $this->get('/artikel')->assertOk()->assertSee('Catatan dari lapangan')->assertSee('Dashboard yang berhenti dibuka');
-        $this->get('/klien')->assertOk()->assertSee('Samsung');
+        $this->get('/klien')->assertOk()->assertSee('Baznas Kaltim');
         $this->get('/kebijakan-privasi')->assertOk()->assertSee('Kebijakan Privasi');
         $this->get('/en/work')->assertOk()->assertSee('Our work');
         $this->get('/en/articles')->assertOk()->assertSee('Notes from the field');
-        $this->get('/en/clients')->assertOk()->assertSee('Samsung');
+        $this->get('/en/clients')->assertOk()->assertSee('Baznas Kaltim');
         $this->get('/en/privacy-policy')->assertOk()->assertSee('Privacy Policy');
     }
 
@@ -338,6 +339,51 @@ class FrontendTest extends TestCase
         Mail::assertQueued(ContactMessageReceived::class, function (ContactMessageReceived $mail) {
             return $mail->contactMessage->email === 'test@example.com';
         });
+    }
+
+    public function test_livewire_assets_only_load_on_pages_that_use_livewire(): void
+    {
+        $this->get('/')->assertOk()->assertSee('livewire', false);
+        $this->get('/portofolio')->assertOk()->assertDontSee('livewire', false);
+        $this->get('/artikel')->assertOk()->assertDontSee('livewire', false);
+    }
+
+    public function test_client_logos_have_webp_sources_and_dimensions(): void
+    {
+        $response = $this->get('/klien')->assertOk();
+
+        $response->assertSee('<picture>', false);
+        $response->assertSee('type="image/webp"', false);
+        $response->assertSee('width="', false);
+        $response->assertSee('height="', false);
+    }
+
+    public function test_site_setting_is_cached_and_invalidated_on_save(): void
+    {
+        $first = site_setting();
+        $second = site_setting();
+
+        $this->assertSame($first, $second);
+
+        $first->update(['name' => 'Alenkosa Updated']);
+
+        $this->assertSame('Alenkosa Updated', site_setting()?->name);
+    }
+
+    public function test_insights_eager_loads_article_categories(): void
+    {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this->get('/artikel')->assertOk();
+
+        $categoryQueries = collect(DB::getQueryLog())
+            ->filter(fn (array $query) => str_contains($query['query'], 'from "categories"'))
+            ->count();
+
+        DB::disableQueryLog();
+
+        $this->assertSame(1, $categoryQueries);
     }
 
     public function test_unknown_page_returns_not_found(): void

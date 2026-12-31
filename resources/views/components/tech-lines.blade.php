@@ -49,21 +49,6 @@
                     />
                 @endforeach
             </g>
-
-            <g class="tech-pulses">
-                @foreach ([0, 3, 6] as $pulse)
-                    @if (isset($paths[$pulse]))
-                        <path d="{{ $paths[$pulse] }}" pathLength="1" class="tech-pulse" />
-                    @endif
-                @endforeach
-            </g>
-
-            <g class="tech-nodes">
-                <circle cx="520" cy="150" r="4" class="tech-node" />
-                <circle cx="540" cy="260" r="3" class="tech-node" />
-                <circle cx="560" cy="380" r="4" class="tech-node" />
-                <circle cx="580" cy="500" r="3" class="tech-node" />
-            </g>
         </g>
     </svg>
 </div>

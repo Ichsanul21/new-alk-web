@@ -1,4 +1,4 @@
-<section id="{{ section_id('contact') }}" class="contact-wash relative overflow-hidden fit-contact" data-section-slide data-tech-section data-sheet data-sheet-tone="white" data-fit-screen>
+<section id="{{ section_id('contact') }}" class="contact-wash relative fit-contact" data-section-slide data-tech-section data-sheet data-sheet-tone="white" data-fit-screen>
     <x-tech-lines variant="contact" tone="white" />
 
     <x-signal-mesh class="text-white" />
@@ -40,7 +40,7 @@
                 </div>
             </div>
 
-            <div class="contact-panel rounded-2xl bg-white p-4 text-ink shadow-[0_18px_50px_rgba(0,0,0,0.12)] sm:p-6 md:p-8" data-reveal="right" style="--reveal-delay: 120ms">
+            <div class="contact-panel rounded-2xl bg-white p-4 text-ink shadow-[0_8px_24px_rgba(0,0,0,0.10)] sm:p-6 md:p-8" data-reveal="right" style="--reveal-delay: 120ms">
                 <livewire:contact-form />
             </div>
         </div>

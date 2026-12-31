@@ -9,7 +9,7 @@ return [
         'insights_title' => 'Artikel | Alenkosa',
         'insights_description' => 'Catatan Alenkosa tentang software, data, IoT, dan sistem yang dipakai setiap hari.',
         'clients_title' => 'Klien | Alenkosa',
-        'clients_description' => 'Logo dan nama klien Alenkosa di sektor publik, energi, perbankan, manufaktur, media, dan pendidikan.',
+        'clients_description' => 'Logo dan nama klien Alenkosa dari pemerintah daerah, lembaga publik, perusahaan, dan institusi pendidikan.',
         'privacy_title' => 'Kebijakan Privasi | Alenkosa',
         'privacy_description' => 'Cara Alenkosa mengumpulkan, memakai, dan menyimpan data dari formulir kontak.',
         'og_alt' => 'Alenkosa, konsultan IT untuk software, IoT, dan AI',
@@ -140,10 +140,10 @@ return [
     'clients' => [
         'eyebrow' => 'Klien',
         'heading' => 'Dipercaya oleh',
-        'intro' => 'Dari kementerian dan institusi publik hingga perusahaan energi, perbankan, manufaktur, media, dan pendidikan.',
+        'intro' => 'Dari pemerintah daerah dan lembaga publik hingga perusahaan dan institusi pendidikan.',
         'cta' => 'Lihat semua klien',
         'page_heading' => 'Dipercaya oleh',
-        'page_intro' => 'Dari kementerian dan institusi publik hingga perusahaan energi, perbankan, manufaktur, media, dan pendidikan.',
+        'page_intro' => 'Dari pemerintah daerah dan lembaga publik hingga perusahaan dan institusi pendidikan.',
     ],
     'work' => [
         'eyebrow' => 'Portofolio',

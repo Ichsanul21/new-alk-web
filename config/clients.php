@@ -2,27 +2,12 @@
 
 return [
     'featured' => [
-        'samsung',
-        'pertamina',
-        'kemenkes',
-        'kemensos',
-        'ibm',
         'bank-indonesia',
     ],
 
     'all' => [
-        ['slug' => 'samsung', 'name' => 'Samsung', 'file' => 'samsung.png'],
-        ['slug' => 'pertamina', 'name' => 'Pertamina', 'file' => 'pertamina.png'],
-        ['slug' => 'kemenkes', 'name' => 'Kementerian Kesehatan Republik Indonesia', 'file' => 'kemenkes.png'],
-        ['slug' => 'kemensos', 'name' => 'Kementerian Sosial Republik Indonesia', 'file' => 'kemensos.png'],
-        ['slug' => 'ibm', 'name' => 'IBM', 'file' => 'ibm.png'],
         ['slug' => 'bank-indonesia', 'name' => 'Bank Indonesia', 'file' => 'bank-indonesia.png'],
-        ['slug' => 'female-daily', 'name' => 'Female Daily Network', 'file' => 'female-daily.png'],
-        ['slug' => 'ptc', 'name' => 'PTC Pertamina Training & Consulting', 'file' => 'ptc.png'],
-        ['slug' => 'kompas', 'name' => 'Kompas.com', 'file' => 'kompas.png'],
-        ['slug' => 'ihf', 'name' => 'Indonesia Healthcare Forum', 'file' => 'ihf.png'],
         ['slug' => 'madina', 'name' => 'Madina Islamic School', 'file' => 'madina.png'],
-        ['slug' => 'koparekraf', 'name' => 'Koparekraf', 'file' => 'koparekraf.png'],
         ['slug' => 'bpbd-samarinda', 'name' => 'BPBD Kota Samarinda', 'file' => 'bpbd-samarinda.png'],
         ['slug' => 'mj-solution', 'name' => 'MJ Solution Indonesia', 'file' => 'mj-solution.png'],
         ['slug' => 'kpu-samarinda', 'name' => 'Komisi Pemilihan Umum Kota Samarinda', 'file' => 'kpu-samarinda.png'],
@@ -33,5 +18,15 @@ return [
         ['slug' => 'bpbd-kukar', 'name' => 'BPBD Kutai Kartanegara', 'file' => 'bpbd-kukar.png'],
         ['slug' => 'nuru-fikri', 'name' => 'Nuru Fikri Balikpapan', 'file' => 'nuru-fikri.png'],
         ['slug' => 'bspji', 'name' => 'BSPJI Samarinda', 'file' => 'bspji.png'],
+        ['slug' => 'baznas-kaltim', 'name' => 'Baznas Kaltim', 'file' => null],
+        ['slug' => 'pemprov-kaltim', 'name' => 'Pemprov Kaltim', 'file' => null],
+        ['slug' => 'kdeks-kaltim', 'name' => 'KDEKS Kaltim', 'file' => null],
+        ['slug' => 'pt-bunga-teratai', 'name' => 'PT Bunga Teratai', 'file' => null],
+        ['slug' => 'pt-syukur-bersaudara', 'name' => 'PT Syukur Bersaudara', 'file' => null],
+        ['slug' => 'pt-teratai-sejahtera-line', 'name' => 'PT Teratai Sejahtera Line', 'file' => null],
+        ['slug' => 'istana-laundry', 'name' => 'Istana Laundry', 'file' => null],
+        ['slug' => 'dinas-sosial-kaltim', 'name' => 'Dinas Sosial Kaltim', 'file' => null],
+        ['slug' => 'disdik-provinsi', 'name' => 'Disdik Provinsi', 'file' => null],
+        ['slug' => 'dispora-provinsi', 'name' => 'Dispora Provinsi', 'file' => null],
     ],
 ];

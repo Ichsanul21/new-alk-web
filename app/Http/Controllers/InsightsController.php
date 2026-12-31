@@ -9,7 +9,7 @@ class InsightsController extends Controller
 {
     public function __invoke(): View
     {
-        $articles = Article::published()->ordered()->get();
+        $articles = Article::published()->with('category')->ordered()->get();
 
         $schema = [
             '@context' => 'https://schema.org',

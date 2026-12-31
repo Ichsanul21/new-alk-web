@@ -9,7 +9,7 @@ class WorkController extends Controller
 {
     public function __invoke(): View
     {
-        $projects = Project::published()->orderByDesc('is_featured')->ordered()->get();
+        $projects = Project::published()->with('client')->orderByDesc('is_featured')->ordered()->get();
 
         $schema = [
             '@context' => 'https://schema.org',

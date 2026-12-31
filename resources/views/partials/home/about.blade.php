@@ -18,7 +18,7 @@
     }
 @endphp
 
-<section id="{{ section_id('about') }}" class="section section-paper fit-about" data-section-slide data-tech-section data-sheet data-fit-screen>
+<section id="{{ section_id('about') }}" class="section section-soft fit-about" data-section-slide data-tech-section data-sheet data-fit-screen>
     <x-tech-lines variant="about" />
 
     <x-section-motif name="about" position="right" size="md" opacity="02" />

@@ -26,6 +26,7 @@ class ArticleController extends Controller
 
     private function renderArticle(Article $article, bool $preview = false): View
     {
+        $article->loadMissing(['category', 'author']);
         $bodyHtml = $article->t('body_html');
 
         if (! $bodyHtml) {
@@ -34,6 +35,7 @@ class ArticleController extends Controller
         }
 
         $related = Article::published()
+            ->with('category')
             ->whereKeyNot($article->id)
             ->ordered()
             ->take(3)
@@ -44,6 +46,10 @@ class ArticleController extends Controller
         $canonical = $preview ? url()->current() : article_url($article);
         $robots = $preview ? 'noindex,nofollow' : ($article->robots ?: 'index,follow,max-image-preview:large');
         $alternates = $preview ? [] : article_alternates($article);
+
+        if (! $preview) {
+            request()->attributes->set('locale_switch_urls', $alternates);
+        }
 
         $schema = [
             '@context' => 'https://schema.org',

@@ -96,14 +96,27 @@ class CompanyContentSeeder extends Seeder
             ]);
         }
 
+        $clientNames = [];
+
         foreach (config('clients.all') as $index => $client) {
+            $clientNames[] = $client['name'];
+
             Client::updateOrCreate(['name' => $client['name']], [
-                'logo_path' => 'clients/'.$client['file'],
+                'logo_path' => ! empty($client['file']) ? 'clients/'.$client['file'] : '',
                 'logo_alt' => $client['name'],
                 'sort_order' => $index,
                 'is_active' => true,
             ]);
         }
+
+        Client::query()
+            ->whereNotIn('name', $clientNames)
+            ->where(function ($query) {
+                $query->whereNull('logo_path')
+                    ->orWhere('logo_path', '')
+                    ->orWhere('logo_path', 'not like', 'clients/uploads/%');
+            })
+            ->delete();
 
         $idTopics = $id('insights.topics');
         $enTopics = $en('insights.topics');

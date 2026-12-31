@@ -20,7 +20,7 @@
 
     <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
         <img
-            src="{{ asset('images/brand/alenkosa-mark.png') }}"
+            src="{{ asset('images/brand/alenkosa-mark.webp') }}"
             alt=""
             class="w-[26%] max-w-[120px] brightness-0 invert"
             width="609"
@@ -28,7 +28,7 @@
             aria-hidden="true"
         >
         <img
-            src="{{ asset('images/brand/alenkosa-wordmark.png') }}"
+            src="{{ asset('images/brand/alenkosa-wordmark.webp') }}"
             alt=""
             class="w-[48%] max-w-[220px] brightness-0 invert"
             width="664"

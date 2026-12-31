@@ -10,7 +10,7 @@
 <header x-data class="sticky top-0 z-40 h-20">
     <div class="site-nav-shell flex items-center justify-between gap-6 px-4 sm:px-6 lg:px-10" data-site-nav>
         <a href="{{ lroute('home') }}" class="flex shrink-0 items-center gap-3" aria-label="Alenkosa">
-            <img src="{{ asset('images/brand/alenkosa-wordmark.png') }}" alt="Alenkosa" class="h-6 w-auto sm:h-7" width="664" height="176">
+            <img src="{{ asset('images/brand/alenkosa-wordmark.webp') }}" alt="Alenkosa" class="h-6 w-auto sm:h-7" width="664" height="176" decoding="async">
         </a>
 
         <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
@@ -70,7 +70,7 @@
 >
     <div class="site-shell flex h-20 items-center justify-between">
         <a href="{{ lroute('home') }}" @click="$store.ui.menuOpen = false">
-            <img src="{{ asset('images/brand/alenkosa-wordmark.png') }}" alt="Alenkosa" class="h-6 w-auto" width="664" height="176">
+            <img src="{{ asset('images/brand/alenkosa-wordmark.webp') }}" alt="Alenkosa" class="h-6 w-auto" width="664" height="176" decoding="async">
         </a>
         <button
             type="button"

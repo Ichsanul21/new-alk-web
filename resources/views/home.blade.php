@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('livewire-assets', true)
+
 @push('head')
     <x-seo
         :title="$settings?->t('meta_title') ?: __('site.meta.home_title')"

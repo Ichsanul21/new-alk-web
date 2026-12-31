@@ -1,133 +1,97 @@
 # AGENTS.md
 
-Alenkosa company profile and CMS. The site is bilingual: Indonesian by default, English under `/en`. The admin is built from scratch with Livewire.
+Alenkosa company profile and CMS. Bilingual: Indonesian by default, English under `/en`. The admin is a custom Livewire panel.
 
-## Current state
+## Read first
 
-- The public frontend is implemented: full-width home sections, bilingual pages, contact form, SEO outputs, and tests.
-- Company content is database-backed through `CompanyContentSeeder`: settings, services, pillars, core values, missions, clients, and categories.
-- Sample projects, articles, and gallery images are seeded through `SampleContentSeeder`, which always runs from `DatabaseSeeder`. Sample records use `is_sample`, are noindex, and are excluded from sitemap, feed, and `llms.txt`. They render publicly without a `Contoh` badge by product decision.
-- Project and article detail pages exist at `/portofolio/{slug}` and `/artikel/{slug}`, with English equivalents under `/en`. Category pages exist at `/artikel/kategori/{slug}` and `/en/articles/category/{slug}`. Author pages exist at `/penulis/{slug}` and `/en/authors/{slug}`.
-- The custom Livewire admin is implemented for articles, projects, clients, services, categories, company content, messages, redirects, settings, and the current user's author profile. Auth uses `admin:create` and the `admin` middleware.
-- Uploads are converted to WebP with 640 and 1280 variants through `App\Support\ImagePipeline`. Contact messages can queue an email notification when `contact_email` is set.
-- `llms.txt` lists published content, and `llms-full.txt` exposes the full text. Both exclude sample records.
-- Run `php artisan db:seed --force` after a fresh migrate to load company content, the admin account, and sample content. Local default login is `admin@alenkosa.test` with password `password`. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before seeding any shared environment. Do not run `db:seed` in production unless sample content is intended.
-- Read order before any work:
-  1. `resources/content/copy-deck.md`
-  2. `docs/architecture.md`
-  3. `docs/seo-ai.md`
-  4. `DESIGN.md`
+1. `resources/content/copy-deck.md`
+2. `docs/architecture.md`
+3. `docs/seo-ai.md`
+4. `DESIGN.md`
+
+`README.md` is stock Laravel. Docs can lag code (for example Vite 8, Intervention Image, a 1600px derivative, or a taxonomy sitemap). Trust `composer.json`, `package.json`, `routes/`, tests, and current code when they conflict.
 
 ## Stack
 
-- Laravel 13, PHP 8.3 to 8.5.
-- Livewire 4, Tailwind 4, Vite 8.
-- SQLite for local development and tests, MySQL 8 in production.
-- Custom Livewire admin. No Filament, no Breeze, no Jetstream, no admin starter kit.
+- Laravel 13, PHP 8.3+, Livewire 4, Tailwind 4, Vite 7.
+- SQLite locally and in tests, MySQL 8 in production.
 - PHPUnit 12 for tests, Pint for formatting.
+- Custom Livewire admin. No Filament, Breeze, Jetstream, or admin starter kit.
 
-## Company context
+## Setup and commands
 
-- Alenkosa, "Tech Development & Intelligence Company". Position it as an IT consultant that also builds: it starts from the client's problems, gaps, and needs, then designs and builds enterprise software, smart infrastructure and IoT, AI/ML products, and digital media strategy. Do not describe it as a software house that only executes a brief.
-- Company copy is extracted from `D:\ICHSAN\Legal ALK\Compro Alenkosa v6.2.pdf` into `resources/content/copy-deck.md`.
-- Never publish the founder/owner or CEO details from page 6 of the deck. Company data only.
-- Contact is WhatsApp `+62 812-5807-0694` (`https://wa.me/6281258070694`). The deck has no email, address, or website. Do not invent them.
-- Client logos are in the deck, but names need confirmation before publishing. Do not fabricate a client list.
-- Do not invent founding year, team size, client count, project count, awards, certifications, prices, or timelines.
-
-## Content and language
-
-- Indonesian is the default locale. English is US English.
-- Every published record needs Indonesian and English copy. Drafts may be partial.
-- Translatable fields are JSON columns handled by a `HasTranslations` trait. UI strings live in `lang/id` and `lang/en`.
-- Approved copy comes from `resources/content/copy-deck.md`. Do not retype or paraphrase marketing copy from memory.
-- No em dash character in any output. Use periods, commas, colons, or parentheses.
-- Banned terms are listed in the copy deck. Keep "Intelligent Systems" and "Intelligent Products" as defined categories.
-- No fake statistics, testimonials, client quotes, or credentials. If there is no real data, show none.
-- `php artisan copy:lint` checks em dashes, banned terms, missing translations, and meta lengths.
-
-## Setup
-
-- The Laravel 13 app is already scaffolded. Do not run `composer create-project` again.
-- See `docs/architecture.md` for the original scaffold notes and the pending CMS work.
-- Do not install Filament or a starter kit.
-- `composer setup` installs PHP and JS dependencies, copies `.env`, generates the key, migrates SQLite, and builds assets.
-- Node 22.13 or newer is required by `php artisan dev`.
-- `php artisan dev` runs server, queue, and Vite. Pail logs need `pcntl_fork`, so Windows has no log tab. Read `storage/logs/laravel.log` instead.
-
-## Commands
-
-- Test: `composer test`.
+- The Laravel app is already scaffolded. Do not run `composer create-project`.
+- Fresh setup: `composer setup`, then `php artisan db:seed --force`. `composer setup` migrates SQLite but does not seed.
+- Seed after a fresh migrate: `php artisan db:seed --force`. Do not run it in production unless the seeded sample articles and portfolio projects are intended.
+- Local admin default is `admin@alenkosa.test` with password `password`. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before seeding shared environments. Without `ADMIN_PASSWORD`, `AdminUserSeeder` skips production.
+- Dev server: `php artisan dev` runs server, queue, Pail logs, and Vite. Node 22.13 or newer is required. Pail needs `pcntl_fork`; on Windows read `storage/logs/laravel.log` instead.
+- Tests: `composer test`.
 - One test: `php artisan test --filter=SomeTest` or `php artisan test tests/Feature/FooTest.php`.
 - Format: `vendor/bin/pint --dirty` for changed files, `vendor/bin/pint` for all.
-- Assets: `npm run dev` and `npm run build`.
-- Custom commands: `php artisan admin:create`, `php artisan copy:lint`.
+- Assets: `npm run dev`, `npm run build`.
 - Verification order: `vendor/bin/pint`, `composer test`, `php artisan copy:lint`, `npm run build`.
+- Custom commands: `php artisan admin:create`, `php artisan copy:lint` (`--strict` treats meta warnings as errors).
 
-## Database
+## Content and seeding
 
-- Development `.env.example` is already `DB_CONNECTION=sqlite`. Do not change it to MySQL.
-- Tests use SQLite `:memory:` with `CACHE_STORE=array`, `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=array`.
-- Default session and cache drivers are `database`, so a clone without `php artisan migrate` errors before any page loads.
-- Use `core_values`, not `values`, because `VALUES` is a reserved SQL keyword.
+- `DatabaseSeeder` runs `CompanyContentSeeder`, `AdminUserSeeder`, `SampleContentSeeder`, then `ProjectSeeder`.
+- `CompanyContentSeeder` provides database-backed settings, services, pillars, core values, missions, clients, and categories.
+- `ProjectSeeder` seeds real portfolio projects with `is_sample = false` and deletes existing `is_sample` projects. These projects appear on home, portfolio, sitemap, and both `llms.txt` outputs. Edit `ProjectSeeder` for seeded portfolio data.
+- `SampleContentSeeder` seeds sample articles only. Sample articles use `is_sample = true`, render with `noindex,nofollow`, and are excluded from sitemap, feed, and both `llms.txt` outputs. Do not attach real client names, metrics, or outcomes to sample records. Stored sample records render without a `Contoh` badge by product decision.
+- Approved copy is `resources/content/copy-deck.md`. Do not retype marketing copy from memory.
+- Position Alenkosa as an IT consultant that diagnoses problems and then builds, not a software house that only executes a brief.
+- Never publish founder, owner, or CEO details from page 6 of the source deck. Company data only.
+- Contact is WhatsApp `+62 812-5807-0694` (`https://wa.me/6281258070694`). Do not invent an email, address, website, client list, founding year, team size, counts, awards, certifications, prices, or timelines.
+- Every published record needs Indonesian and English copy. Drafts may be partial.
+- Translatable fields use JSON columns with `HasTranslations`. Access them with `$model->t('field')`. UI strings live in `lang/id` and `lang/en`.
+- No em dash character in any output. Banned terms and length targets live in the copy deck and `copy:lint`. Keep "Intelligent Systems" and "Intelligent Products" as defined categories.
+
+## Database and models
+
+- Local `.env.example` uses SQLite. Do not switch it to MySQL.
+- Tests use SQLite `:memory:` with array cache and session, and sync queue.
+- Default session and cache drivers are `database`; migrate before loading pages on a fresh clone.
 - `published_at` encodes state: null is draft, future is scheduled, past is published.
+- Use `core_values`, never `values`, because `VALUES` is reserved.
 - Migrations must run on both SQLite and MySQL. No raw SQL, MySQL-only functions, full-text indexes, or engine-specific types.
-- MySQL's default collation is case-insensitive; SQLite `=` is not. Normalize values in app code.
-- Production: MySQL via env, then `php artisan migrate --force` and `php artisan optimize`. Never run `migrate:fresh` there.
+- MySQL collation is case-insensitive; SQLite `=` is not. Normalize values in app code.
+- `search_text` stores lowercased Indonesian and English titles and excerpts for admin search on both databases.
+- Route order matters: `/artikel/kategori/{slug}` before `/artikel/{slug}`, and the English equivalent. Keep the `RedirectController` fallback last. Never run `migrate:fresh` in production.
 
-## Admin
+## Admin, uploads, and rendering
 
-- Use class-based Livewire components. Do not use the `⚡` single-file convention; the filenames are fragile on Windows, git, and CI.
-- Auth is custom: login controller, rate-limited login request, `EnsureUserIsAdmin` middleware. No registration route.
-- Admin strings ship in Indonesian by default, with English strings available.
-- Content forms have ID and EN tabs with a completeness indicator.
-- Markdown is rendered with `html_input: strip` and `allow_unsafe_links: false`. Only stored `body_html` may be output unescaped.
-- Uploads use the custom `assets` disk rooted at `public/images`. The image pipeline converts covers, gallery images, client logos, and avatars to WebP and generates 640 and 1280 variants. Do not add `storage:link`.
+- Use class-based Livewire components. Do not use the `⚡` single-file convention.
+- Auth is custom: login controller, rate-limited login request, `EnsureUserIsAdmin` middleware, and the `admin` route middleware. No registration route.
+- Admin strings are Indonesian by default, with English available. Content forms use ID and EN tabs with a completeness indicator.
+- Bodies are edited as Markdown through Tiptap and saved as Markdown. Render with `html_input: strip` and `allow_unsafe_links: false`. Only stored `body_html` may be output unescaped.
 - Slug changes write a 301 redirect. Drafts use signed preview URLs.
+- Uploads use the `assets` disk rooted at `public/images`. `ImagePipeline` uses PHP GD, converts to WebP with the longest side capped at 1600px, and writes `-640` and `-1280` files only when the source is larger. Do not add `storage:link`.
+- Nginx must deny PHP execution under `/images`.
+- Contact messages can queue an email notification when `contact_email` is set.
 
 ## SEO and AI SEO
 
 - Follow `docs/seo-ai.md`.
-- Public outputs: `/sitemap.xml`, `/sitemaps/pages.xml`, `/sitemaps/articles.xml`, `/sitemaps/projects.xml`, `/feed.xml`, `/llms.txt`, `/llms-full.txt`, `/robots.txt`.
-- Drafts, previews, and `/admin` must never be indexable.
-- JSON-LD: `Organization`, `WebSite`, `BreadcrumbList`, `BlogPosting`, `CreativeWork`, `Person`, `FAQPage`, `ItemList`.
-- No fake reviews, ratings, awards, or aggregate data in schema.
-- `llms.txt` includes published content only and uses canonical URLs.
-- AI crawler policy lives in settings and config, not in Blade.
+- Public outputs: `/sitemap.xml`, `/sitemaps/pages.xml`, `/sitemaps/articles.xml`, `/sitemaps/projects.xml`, `/feed.xml`, `/en/feed.xml`, `/llms.txt`, `/llms-full.txt`, `/robots.txt`.
+- Drafts, signed previews, and `/admin` must never be indexable. Published sample articles are noindex and excluded from sitemap, feed, and AI outputs.
+- Head metadata and JSON-LD render through the shared `<x-seo>` component. No fake reviews, ratings, awards, aggregate data, or founder details in schema.
+- `llms.txt` entries use canonical URLs and stay under 200 characters per line.
+- AI crawler policy lives in settings; crawler user-agent lists live in `config/seo.php`, not Blade.
 
 ## Frontend
 
-- Follow `DESIGN.md`.
-- The home page is a full-width company profile. No outer card containers, no chapter numbers, no floating dock.
-- Cards appear only inside services, process, work, and notes. Do not wrap sections in rounded cards.
-- Process steps and capabilities use white cards so their text never blends into the tech-line background.
-- Use `x-icon` and `x-icon-tile` for topic icons. Keep icons content-specific and geometric. Do not import an icon library.
-- Section headers, service cards, work cards, notes cards, pillars, and capabilities carry icons.
-- Scroll reveals use `data-reveal` plus the `IntersectionObserver` in `resources/js/app.js`. Keep the in and out toggle, and do not animate `position: sticky` wrappers directly.
-- The About section uses a split intro and narrative layout. Keep the visual balance when editing copy.
-- The header is full-width Apple-style translucent glass at the top and continuously shrinks into a centered 920px white glass pill as the page scrolls. Keep the outer header height fixed at 80px so the layout does not shift.
-- The client marquee is its own compact sheet directly below the hero, with larger logos and a slower loop. It stays in the stacked sheet order after the hero. Keep the duplicate clone `aria-hidden`, pause on hover, and use a static wrapped grid under `prefers-reduced-motion`. Keep at least 32px clear between the logo row and the About sheet on layouts without fit-screen.
-- The footer has no oversized wordmark.
-- The hero highlighted word uses primary color only, with no background block.
-- Keep the hero top spacing tight, around 16 to 24px below the header.
-- Section anchors are public URLs: `tentang`, `arah`, `layanan`, `karya`, `proses`, `catatan`, `kontak`. English: `about`, `direction`, `services`, `work`, `process`, `notes`, `contact`. Do not rename them.
-- Keep the anchors in `section_anchor()` and the anchor map in `resources/js/app.js` in sync.
-- Primary color is `#000AA5`. Use it for buttons, links, section eyebrows, highlight words, and focus rings.
-- Background is not plain: gradient section tones, strong sheet stack with rounded tops, hero wash, 2 percent noise, one signal motif per section, interactive tech lines, and a signal mesh in the contact band. No grid or particle field. The Apple-style translucent header is the only glass surface.
-- Watermark icons stay subtle: 2 percent opacity on home sections, page headers, and detail pages. Do not raise these without checking the motif against text.
-- Home content uses fit-screen layouts at 1440x900 and 1366x768. Keep all copy, compact the spacing, and center the content. Disable fit-screen below 760px viewport height. Each full sticky sheet keeps a 14vh dwell tail so the next sheet does not cover content immediately. The client strip is compact, not fit-screen, and keeps its own sticky slot in the stack.
-- Sheet stack and word-by-word headings follow the scroll progress system. Soft snap is a forward-only scroll-end assist within 80px on desktop home and listing pages, using custom easing.
-- Interactive tech lines use the nearest one or two paths only for the glow. Keep the layer paused offscreen and reduced to three static paths on mobile.
-- Respect `prefers-reduced-motion`. Section slide, word reveal, tech line motion, soft snap, and hero signal drift stop.
-- White text is allowed on `#000AA5`. White text on sky or lavender fails contrast.
-- Tailwind 4 is CSS-first. There is no `tailwind.config.js`. Theme tokens live in `resources/css/app.css` under `@theme`; content paths use `@source`.
-- Self-host Raleway and Open Sans with `@fontsource`.
-- Sample work and notes come from `SampleContentSeeder`, use the `is_sample` flag, carry `noindex,nofollow`, and are excluded from sitemap, feed, and `llms.txt`. Do not attach real client names, metrics, or outcomes to sample records. The public UI does not show a `Contoh` badge by product decision.
+- Follow `DESIGN.md` for visual and motion specifications.
+- Cards appear only inside services, process, work, and notes. Never wrap sections in cards.
+- Use `x-icon` and `x-icon-tile`. Keep icons content-specific. Do not add an icon library.
+- Scroll reveals use `data-reveal` and the `IntersectionObserver` in `resources/js/app.js`. Keep the in and out toggle, and do not animate `position: sticky` wrappers directly.
+- Section anchors are public URLs and must not be renamed. Keep `section_anchor()` and `anchorMap` in `resources/js/app.js` in sync. Indonesian anchors: `tentang`, `arah`, `layanan`, `karya`, `proses`, `catatan`, `kontak`. English: `about`, `direction`, `services`, `work`, `process`, `notes`, `contact`.
+- Primary color is `#000AA5`. White text is allowed on primary, not on sky or lavender.
+- Tailwind 4 is CSS-first. There is no `tailwind.config.js`; theme tokens live in `resources/css/app.css` under `@theme`, with content paths via `@source`. Fonts are self-hosted with `@fontsource`.
+- Respect `prefers-reduced-motion` for scroll reveals, section slides, word reveals, tech lines, soft snap, and hero signal drift.
 
 ## Gotchas
 
-- On PHP 8.3, `composer update` can resolve Symfony 8, which needs PHP 8.4. Keep the lockfile generated on 8.3, or pin `symfony/console` and `symfony/error-handler` to `^7.4`.
-- Windows has no `pcntl`, so `php artisan dev` skips Pail.
+- `composer.lock` currently pins Symfony 7.4 for PHP 8.3. Do not run `composer update` on PHP 8.4 or newer without checking for a Symfony 8 jump if PHP 8.3 must stay supported.
 - If routes are cached, verify Livewire's asset route still resolves. Bundle Livewire through Vite or keep the nginx rule that passes `/livewire-*` to Laravel.
-- Nginx must deny PHP execution under `/images`.
-- Named arguments and internal Laravel APIs are not covered by the BC promise.
+- Locale links use `lroute()`, which selects `en.*` route names for English. Admin and public routes must use the existing route names.
+- `composer test` clears config before running tests. Copy lint also runs in tests against seeded content.

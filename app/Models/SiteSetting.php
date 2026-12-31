@@ -9,6 +9,17 @@ class SiteSetting extends Model
 {
     use HasTranslations;
 
+    protected static function booted(): void
+    {
+        static::saved(static function (): void {
+            app()->forgetInstance('site.setting.cache');
+        });
+
+        static::deleted(static function (): void {
+            app()->forgetInstance('site.setting.cache');
+        });
+    }
+
     protected $fillable = [
         'name',
         'tagline',

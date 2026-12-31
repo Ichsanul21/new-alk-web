@@ -34,9 +34,5 @@
         <path d="M40 380C80 190 250 60 470 90" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
         <path d="M70 430C110 270 250 150 500 160" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
         <path d="M100 480C150 350 260 240 520 230" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" />
-        <circle cx="470" cy="90" r="6" fill="currentColor" />
-        <circle cx="500" cy="160" r="4" fill="currentColor" />
-        <circle cx="520" cy="230" r="3" fill="currentColor" />
-        <circle cx="180" cy="300" r="4" fill="currentColor" opacity="0.7" />
     </svg>
 </div>

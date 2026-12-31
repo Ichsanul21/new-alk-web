@@ -15,7 +15,7 @@
         <aside class="hidden w-64 shrink-0 border-r border-ink/10 bg-white lg:block">
             <div class="sticky top-0 flex h-screen flex-col p-6">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center">
-                    <img src="{{ asset('images/brand/alenkosa-wordmark.png') }}" alt="Alenkosa" class="h-6 w-auto">
+                    <img src="{{ asset('images/brand/alenkosa-wordmark.webp') }}" alt="Alenkosa" class="h-6 w-auto" width="664" height="176" decoding="async">
                 </a>
                 <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate">Admin panel</p>
 
@@ -62,7 +62,7 @@
             <header class="border-b border-ink/10 bg-white">
                 <div class="flex items-center justify-between gap-4 px-4 py-4 lg:px-8">
                     <a href="{{ route('admin.dashboard') }}" class="lg:hidden">
-                        <img src="{{ asset('images/brand/alenkosa-wordmark.png') }}" alt="Alenkosa" class="h-5 w-auto">
+                        <img src="{{ asset('images/brand/alenkosa-wordmark.webp') }}" alt="Alenkosa" class="h-5 w-auto" width="664" height="176" decoding="async">
                     </a>
                     <div class="hidden text-sm text-slate lg:block">{{ $title ?? 'Admin' }}</div>
                     <div class="flex items-center gap-4 text-xs">

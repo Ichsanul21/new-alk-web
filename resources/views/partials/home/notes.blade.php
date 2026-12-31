@@ -1,6 +1,6 @@
 <x-section
     :id="section_id('notes')"
-    tone="base"
+    tone="soft"
     icon="notes"
     motif="notes"
     motif-position="bottom-left"

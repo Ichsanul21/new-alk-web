@@ -17,25 +17,13 @@
             <div class="marquee-track">
                 <div class="marquee-group py-2">
                     @foreach ($clients as $client)
-                        <img
-                            src="{{ media_url($client->logo_path) }}"
-                            alt="{{ $client->logo_alt ?: $client->name }}"
-                            class="client-logo h-10 w-auto max-w-[180px] sm:h-12 sm:max-w-[220px]"
-                            width="220"
-                            height="48"
-                        >
+                        <x-client-logo :client="$client" />
                     @endforeach
                 </div>
 
                 <div class="marquee-group marquee-clone py-2" aria-hidden="true">
                     @foreach ($clients as $client)
-                        <img
-                            src="{{ media_url($client->logo_path) }}"
-                            alt=""
-                            class="client-logo h-10 w-auto max-w-[180px] sm:h-12 sm:max-w-[220px]"
-                            width="220"
-                            height="48"
-                        >
+                        <x-client-logo :client="$client" :clone="true" />
                     @endforeach
                 </div>
             </div>

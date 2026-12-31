@@ -17,6 +17,7 @@ class CategoryController extends Controller
             ->firstOrFail();
 
         $articles = Article::published()
+            ->with('category')
             ->where('category_id', $category->id)
             ->ordered()
             ->get();

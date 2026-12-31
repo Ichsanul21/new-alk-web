@@ -4,7 +4,7 @@
 
 <x-section
     :id="section_id('process')"
-    tone="paper"
+    tone="soft"
     icon="process"
     :signal-line="true"
     :fit="true"

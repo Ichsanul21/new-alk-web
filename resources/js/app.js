@@ -1,5 +1,3 @@
-import './bootstrap';
-
 if (document.querySelector('[data-wysiwyg]')) {
     import('./wysiwyg').then(({ initWysiwyg }) => initWysiwyg());
 }
@@ -50,51 +48,26 @@ document.addEventListener('click', (event) => {
 
 const revealItems = document.querySelectorAll('[data-reveal]');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slideSections = [...document.querySelectorAll('[data-section-slide]')];
+const stackSections = [...document.querySelectorAll('[data-fit-screen][data-sheet], [data-stack]')];
+const techSections = [...document.querySelectorAll('[data-tech-section]')].filter((section) =>
+    section.querySelector('[data-tech-lines]'),
+);
+const splitHeadings = [...document.querySelectorAll('[data-split]')];
 
 const navShell = document.querySelector('[data-site-nav]');
+let navCurrent = 0;
+let navTarget = 0;
+let navLastApplied = null;
 
-if (navShell) {
-    let current = 0;
-    let target = 0;
-    let frame = 0;
+const applyNav = (value) => {
+    if (navLastApplied === value) {
+        return;
+    }
 
-    const applyNav = (value) => {
-        navShell.style.setProperty('--nav-p', value.toFixed(3));
-    };
-
-    const animateNav = () => {
-        current += (target - current) * 0.22;
-
-        if (Math.abs(target - current) < 0.001) {
-            current = target;
-            applyNav(current);
-            frame = 0;
-
-            return;
-        }
-
-        applyNav(current);
-        frame = requestAnimationFrame(animateNav);
-    };
-
-    const updateNav = () => {
-        target = Math.min(1, Math.max(0, window.scrollY / 160));
-
-        if (reduceMotion) {
-            current = target;
-            applyNav(current);
-
-            return;
-        }
-
-        if (!frame) {
-            frame = requestAnimationFrame(animateNav);
-        }
-    };
-
-    updateNav();
-    window.addEventListener('scroll', updateNav, { passive: true });
-}
+    navLastApplied = value;
+    navShell.style.setProperty('--nav-p', value.toFixed(3));
+};
 
 if (reduceMotion || !('IntersectionObserver' in window)) {
     revealItems.forEach((element) => element.classList.add('is-revealed'));
@@ -116,8 +89,6 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
 
     revealItems.forEach((element) => revealObserver.observe(element));
 }
-
-const slideSections = document.querySelectorAll('[data-section-slide]');
 
 if (slideSections.length > 0) {
     if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -161,100 +132,213 @@ if (slideSections.length > 0) {
     }
 }
 
-const progressSections = [...document.querySelectorAll('[data-section-slide]')];
-const stackSections = [...document.querySelectorAll('[data-fit-screen][data-sheet], [data-stack]')];
+const geometrySections = [...new Set([...slideSections, ...stackSections, ...techSections])];
+const valueCache = new WeakMap();
+const techRects = new Map();
+const stackTargets = new Map();
+const stackCurrent = new Map();
+const stackWritten = new Map();
 
 stackSections.forEach((section, index) => {
     section.style.setProperty('--stack-index', String(index + 1));
 });
 
-let stackFrame = 0;
-const stackCurrent = new Map();
+const writeVar = (element, property, value) => {
+    let cache = valueCache.get(element);
 
-const animateStack = () => {
-    let active = false;
+    if (!cache) {
+        cache = {};
+        valueCache.set(element, cache);
+    }
 
-    stackSections.forEach((section) => {
-        const target = section._stackTarget ?? 0;
-        const current = stackCurrent.get(section) ?? 0;
-        const next = current + (target - current) * 0.22;
+    if (cache[property] === value) {
+        return;
+    }
 
-        stackCurrent.set(section, next);
-        section.style.setProperty('--stack-progress', next.toFixed(3));
+    cache[property] = value;
+    element.style.setProperty(property, value);
+};
 
-        if (Math.abs(target - next) > 0.001) {
-            active = true;
+const writeStack = (section, value) => {
+    const rounded = value.toFixed(3);
+    const stacking = value > 0.0005 && !section.classList.contains('is-stack-dormant');
+
+    if (stacking !== section.classList.contains('is-stacking')) {
+        section.classList.toggle('is-stacking', stacking);
+    }
+
+    if (stackWritten.get(section) === rounded) {
+        return;
+    }
+
+    stackWritten.set(section, rounded);
+    section.style.setProperty('--stack-progress', rounded);
+};
+
+const updateGeometry = () => {
+    const viewport = window.innerHeight;
+    const scrollY = window.scrollY;
+    const rects = new Map();
+
+    geometrySections.forEach((section) => {
+        rects.set(section, section.getBoundingClientRect());
+    });
+
+    let activeStackIndex = -1;
+
+    stackSections.forEach((section, index) => {
+        const rect = rects.get(section);
+
+        if (rect && rect.top <= 81) {
+            activeStackIndex = index;
         }
     });
 
-    stackFrame = active ? requestAnimationFrame(animateStack) : 0;
+    stackSections.forEach((section, index) => {
+        const shouldBeDormant = activeStackIndex >= 0 && index < activeStackIndex - 1;
+
+        if (shouldBeDormant === section.classList.contains('is-stack-dormant')) {
+            return;
+        }
+
+        section.classList.toggle('is-stack-dormant', shouldBeDormant);
+
+        if (shouldBeDormant) {
+            section.classList.remove('is-stacking');
+            stackWritten.delete(section);
+        } else {
+            writeStack(section, stackCurrent.get(section) ?? 0);
+        }
+    });
+
+    if (navShell) {
+        navTarget = Math.min(1, Math.max(0, scrollY / 160));
+
+        if (reduceMotion) {
+            navCurrent = navTarget;
+            applyNav(navCurrent);
+        }
+    }
+
+    slideSections.forEach((section) => {
+        const rect = rects.get(section);
+
+        if (!rect || rect.bottom < -240 || rect.top > viewport + 240) {
+            return;
+        }
+
+        const start = viewport * 0.95;
+        const end = viewport * 0.35;
+        let enter = (start - rect.top) / (start - end);
+        enter = Math.max(0, Math.min(1, enter));
+        writeVar(section, '--enter', enter.toFixed(3));
+    });
+
+    stackSections.forEach((section, index) => {
+        const next = stackSections[index + 1];
+        let progress = 0;
+
+        if (next) {
+            const nextTop = rects.get(next).top;
+
+            if (section.hasAttribute('data-stack-compact')) {
+                const rect = rects.get(section);
+                progress = (rect.bottom - nextTop) / Math.max(1, rect.height);
+            } else {
+                progress = (viewport - nextTop) / (viewport - 80);
+            }
+
+            progress = Math.max(0, Math.min(1, progress));
+        }
+
+        stackTargets.set(section, progress);
+
+        if (reduceMotion) {
+            stackCurrent.set(section, progress);
+            writeStack(section, progress);
+        }
+    });
+
+    techSections.forEach((section) => {
+        const rect = rects.get(section);
+
+        if (rect) {
+            techRects.set(section, rect);
+        }
+    });
 };
 
-if (progressSections.length > 0) {
-    let progressTick = false;
+const animateSmoothing = () => {
+    let active = false;
 
-    const updateSectionProgress = () => {
-        progressTick = false;
-        const viewport = window.innerHeight;
+    if (navShell && !reduceMotion) {
+        const diff = navTarget - navCurrent;
 
-        progressSections.forEach((section) => {
-            const rect = section.getBoundingClientRect();
+        if (Math.abs(diff) > 0) {
+            const next = navCurrent + diff * 0.22;
 
-            if (rect.bottom < -240 || rect.top > viewport + 240) {
-                return;
+            if (Math.abs(navTarget - next) < 0.001) {
+                navCurrent = navTarget;
+            } else {
+                navCurrent = next;
+                active = true;
             }
 
-            const start = viewport * 0.95;
-            const end = viewport * 0.35;
-            let enter = (start - rect.top) / (start - end);
-            enter = Math.max(0, Math.min(1, enter));
-            section.style.setProperty('--enter', enter.toFixed(3));
-        });
-
-        stackSections.forEach((section, index) => {
-            const next = stackSections[index + 1];
-            let progress = 0;
-
-            if (next) {
-                const nextTop = next.getBoundingClientRect().top;
-
-                if (section.hasAttribute('data-stack-compact')) {
-                    const rect = section.getBoundingClientRect();
-                    progress = (rect.bottom - nextTop) / Math.max(1, rect.height);
-                } else {
-                    progress = (viewport - nextTop) / (viewport - 80);
-                }
-
-                progress = Math.max(0, Math.min(1, progress));
-            }
-
-            section._stackTarget = progress;
-
-            if (reduceMotion) {
-                stackCurrent.set(section, progress);
-                section.style.setProperty('--stack-progress', progress.toFixed(3));
-            }
-        });
-
-        if (!reduceMotion && !stackFrame) {
-            stackFrame = requestAnimationFrame(animateStack);
+            applyNav(navCurrent);
         }
-    };
+    }
 
-    window.addEventListener(
-        'scroll',
-        () => {
-            if (!progressTick) {
-                progressTick = true;
-                requestAnimationFrame(updateSectionProgress);
+    if (!reduceMotion && stackSections.length > 0) {
+        stackSections.forEach((section) => {
+            const target = stackTargets.get(section) ?? 0;
+            const current = stackCurrent.get(section) ?? 0;
+            const next = current + (target - current) * 0.22;
+
+            if (next !== current) {
+                stackCurrent.set(section, next);
+                writeStack(section, next);
             }
-        },
-        { passive: true },
-    );
 
-    window.addEventListener('resize', updateSectionProgress, { passive: true });
-    updateSectionProgress();
+            if (Math.abs(target - next) > 0.001) {
+                active = true;
+            }
+        });
+    }
+
+    return active;
+};
+
+let frameId = 0;
+let geometryDirty = true;
+
+const frame = () => {
+    frameId = 0;
+
+    if (geometryDirty) {
+        geometryDirty = false;
+        updateGeometry();
+    }
+
+    if (animateSmoothing()) {
+        requestFrame();
+    }
+};
+
+function requestFrame() {
+    if (!frameId) {
+        frameId = requestAnimationFrame(frame);
+    }
 }
+
+const requestGeometryUpdate = () => {
+    geometryDirty = true;
+    requestFrame();
+};
+
+let snapEnabled = false;
+let snapTimer = null;
+let snapToNearest = () => {};
+let updateSnapTargets = () => {};
 
 if (
     document.documentElement.classList.contains('soft-snap') &&
@@ -263,8 +347,9 @@ if (
     window.innerWidth >= 1024 &&
     window.innerHeight >= 760
 ) {
+    snapEnabled = true;
+
     const snapSections = [...document.querySelectorAll('[data-sheet]:not([data-no-snap])')];
-    let snapTimer = null;
     let snapFrame = 0;
     let snapping = false;
 
@@ -317,14 +402,13 @@ if (
 
     let snapTargets = [];
 
-    const updateSnapTargets = () => {
+    updateSnapTargets = () => {
         snapTargets = snapSections.map((section) => Math.max(0, documentTop(section) - 80));
     };
 
     updateSnapTargets();
-    window.addEventListener('resize', updateSnapTargets, { passive: true });
 
-    const snapToNearest = () => {
+    snapToNearest = () => {
         if (snapping) {
             return;
         }
@@ -357,18 +441,7 @@ if (
         snapping = true;
         animateSnap(best.top);
     };
-
-    window.addEventListener(
-        'scroll',
-        () => {
-            clearTimeout(snapTimer);
-            snapTimer = setTimeout(snapToNearest, 150);
-        },
-        { passive: true },
-    );
 }
-
-const splitHeadings = [...document.querySelectorAll('[data-split]')];
 
 if (splitHeadings.length > 0 && !reduceMotion) {
     document.documentElement.classList.add('split-ready');
@@ -443,153 +516,203 @@ if (splitHeadings.length > 0 && !reduceMotion) {
     splitHeadings.forEach((heading) => splitObserver.observe(heading));
 }
 
-const techSections = [...document.querySelectorAll('[data-tech-section]')].filter((section) =>
-    section.querySelector('[data-tech-lines]'),
-);
+if (techSections.length > 0 && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    const techData = new Map();
+    let pointer = null;
+    let pointerFrame = 0;
+    let activeSection = null;
 
-if (techSections.length > 0) {
-    let scrollTick = false;
+    const getTechData = (section) => {
+        let data = techData.get(section);
 
-    const updateTechShift = () => {
-        scrollTick = false;
-        const viewport = window.innerHeight;
+        if (data) {
+            return data;
+        }
 
-        techSections.forEach((section) => {
-            const rect = section.getBoundingClientRect();
+        const layer = section.querySelector('[data-tech-lines]');
+        const svg = layer?.querySelector('svg');
+        const lines = layer ? [...layer.querySelectorAll('.tech-line')] : [];
+        const samples = lines.map((line) => {
+            const length = line.getTotalLength();
+            const points = [];
 
-            if (rect.bottom < -120 || rect.top > viewport + 120) {
-                return;
+            for (let index = 0; index <= 12; index += 1) {
+                const point = line.getPointAtLength((length * index) / 12);
+                points.push(point.x, point.y);
             }
 
-            const progress = ((rect.top + rect.height / 2) - viewport / 2) / viewport;
-            const shift = Math.max(-1, Math.min(1, progress));
-            section.style.setProperty('--scroll-shift', shift.toFixed(3));
+            return points;
+        });
+
+        data = {
+            svg,
+            lines,
+            samples,
+            point: svg ? svg.createSVGPoint() : null,
+            hotLineState: lines.map(() => false),
+        };
+
+        techData.set(section, data);
+
+        return data;
+    };
+
+    const clearHot = (section) => {
+        if (!section) {
+            return;
+        }
+
+        const data = techData.get(section);
+
+        if (!data) {
+            return;
+        }
+
+        data.lines.forEach((line, index) => {
+            if (data.hotLineState[index]) {
+                line.classList.remove('is-hot');
+                data.hotLineState[index] = false;
+            }
         });
     };
 
-    window.addEventListener(
-        'scroll',
-        () => {
-            if (!scrollTick) {
-                scrollTick = true;
-                requestAnimationFrame(updateTechShift);
+    const applyHot = (section, data, hotLines) => {
+        const hotLineSet = new Set(hotLines);
+
+        data.lines.forEach((line, index) => {
+            const shouldBeHot = hotLineSet.has(index);
+
+            if (shouldBeHot !== data.hotLineState[index]) {
+                line.classList.toggle('is-hot', shouldBeHot);
+                data.hotLineState[index] = shouldBeHot;
+            }
+        });
+    };
+
+    const processPointer = () => {
+        pointerFrame = 0;
+
+        if (!pointer) {
+            return;
+        }
+
+        const section = pointer.target.closest?.('[data-tech-section]');
+
+        if (section !== activeSection) {
+            clearHot(activeSection);
+            activeSection = section;
+        }
+
+        if (!section) {
+            return;
+        }
+
+        const data = getTechData(section);
+
+        if (!data.svg || !data.point) {
+            return;
+        }
+
+        const rect = techRects.get(section) ?? section.getBoundingClientRect();
+        const mx = ((pointer.clientX - rect.left) / rect.width) * 2 - 1;
+        const my = ((pointer.clientY - rect.top) / rect.height) * 2 - 1;
+        writeVar(section, '--mx', mx.toFixed(3));
+        writeVar(section, '--my', my.toFixed(3));
+
+        const matrix = data.svg.getScreenCTM();
+
+        if (!matrix) {
+            return;
+        }
+
+        data.point.x = pointer.clientX;
+        data.point.y = pointer.clientY;
+        const local = data.point.matrixTransform(matrix.inverse());
+        const distances = data.samples.map((points, index) => {
+            let nearest = Infinity;
+
+            for (let pointIndex = 0; pointIndex < points.length; pointIndex += 2) {
+                const distance = Math.hypot(points[pointIndex] - local.x, points[pointIndex + 1] - local.y);
+
+                if (distance < nearest) {
+                    nearest = distance;
+                }
+            }
+
+            return { index, distance: nearest };
+        });
+
+        distances.sort((a, b) => a.distance - b.distance);
+
+        const hotLines = distances
+            .filter((item) => item.distance < 180)
+            .slice(0, 2)
+            .map((item) => item.index);
+
+        applyHot(section, data, hotLines);
+    };
+
+    document.addEventListener(
+        'pointermove',
+        (event) => {
+            pointer = event;
+
+            if (!pointerFrame) {
+                pointerFrame = requestAnimationFrame(processPointer);
             }
         },
         { passive: true },
     );
 
-    window.addEventListener('resize', updateTechShift, { passive: true });
-    updateTechShift();
-
-    if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-        let pointer = null;
-        let pointerFrame = 0;
-        let activeSection = null;
-
-        const clearHot = (section) => {
-            if (!section) {
-                return;
-            }
-
-            section.querySelectorAll('.is-hot').forEach((element) => element.classList.remove('is-hot'));
-        };
-
-        const processPointer = () => {
-            pointerFrame = 0;
-
-            if (!pointer) {
-                return;
-            }
-
-            const section = pointer.target.closest?.('[data-tech-section]');
-
-            if (section !== activeSection) {
-                clearHot(activeSection);
-                activeSection = section;
-            }
-
-            if (!section) {
-                return;
-            }
-
-            const layer = section.querySelector('[data-tech-lines]');
-            const svg = layer?.querySelector('svg');
-
-            if (!svg) {
-                return;
-            }
-
-            const rect = section.getBoundingClientRect();
-            const mx = ((pointer.clientX - rect.left) / rect.width) * 2 - 1;
-            const my = ((pointer.clientY - rect.top) / rect.height) * 2 - 1;
-            section.style.setProperty('--mx', mx.toFixed(3));
-            section.style.setProperty('--my', my.toFixed(3));
-
-            const matrix = svg.getScreenCTM();
-
-            if (!matrix) {
-                return;
-            }
-
-            const point = svg.createSVGPoint();
-            point.x = pointer.clientX;
-            point.y = pointer.clientY;
-            const local = point.matrixTransform(matrix.inverse());
-            const lines = [...layer.querySelectorAll('.tech-line')];
-            const distances = [];
-
-            lines.forEach((line) => {
-                if (!line.techLength) {
-                    line.techLength = line.getTotalLength();
-                }
-
-                let nearest = Infinity;
-
-                for (let index = 0; index <= 6; index += 1) {
-                    const sample = line.getPointAtLength((line.techLength * index) / 6);
-                    const distance = Math.hypot(sample.x - local.x, sample.y - local.y);
-
-                    if (distance < nearest) {
-                        nearest = distance;
-                    }
-                }
-
-                distances.push({ line, distance: nearest });
-            });
-
-            distances.sort((a, b) => a.distance - b.distance);
-            lines.forEach((line) => line.classList.remove('is-hot'));
-            layer.querySelectorAll('.tech-node').forEach((node) => node.classList.remove('is-hot'));
-
-            distances
-                .filter((item) => item.distance < 180)
-                .slice(0, 2)
-                .forEach((item) => item.line.classList.add('is-hot'));
-
-            if (distances[0] && distances[0].distance < 200) {
-                layer.querySelectorAll('.tech-node').forEach((node) => node.classList.add('is-hot'));
-            }
-        };
-
-        document.addEventListener(
-            'pointermove',
-            (event) => {
-                pointer = event;
-
-                if (!pointerFrame) {
-                    pointerFrame = requestAnimationFrame(processPointer);
-                }
-            },
-            { passive: true },
-        );
-
-        document.addEventListener(
-            'pointerleave',
-            () => {
-                clearHot(activeSection);
-                activeSection = null;
-            },
-            { passive: true },
-        );
-    }
+    document.addEventListener(
+        'pointerleave',
+        () => {
+            clearHot(activeSection);
+            activeSection = null;
+        },
+        { passive: true },
+    );
 }
+
+const marquees = [...document.querySelectorAll('.marquee')];
+
+if (marquees.length > 0 && 'IntersectionObserver' in window) {
+    const marqueeObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+            });
+        },
+        { rootMargin: '120px 0px' },
+    );
+
+    marquees.forEach((marquee) => {
+        marquee.classList.add('is-offscreen');
+        marqueeObserver.observe(marquee);
+    });
+}
+
+window.addEventListener(
+    'scroll',
+    () => {
+        requestGeometryUpdate();
+
+        if (snapEnabled) {
+            clearTimeout(snapTimer);
+            snapTimer = setTimeout(snapToNearest, 150);
+        }
+    },
+    { passive: true },
+);
+
+window.addEventListener(
+    'resize',
+    () => {
+        updateSnapTargets();
+        requestGeometryUpdate();
+    },
+    { passive: true },
+);
+
+updateGeometry();
+requestFrame();

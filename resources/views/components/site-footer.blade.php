@@ -9,7 +9,7 @@
     <div class="site-shell py-14 lg:py-20">
         <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
             <div>
-                <img src="{{ asset('images/brand/alenkosa-wordmark.png') }}" alt="Alenkosa" class="h-7 w-auto" width="664" height="176">
+                <img src="{{ asset('images/brand/alenkosa-wordmark.webp') }}" alt="Alenkosa" class="h-7 w-auto" width="664" height="176" loading="lazy" decoding="async">
                 <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate">{{ site_setting()?->t('footer_tagline') ?: __('site.footer.tagline') }}</p>
                 <div class="mt-6 flex items-center gap-2 text-xs font-semibold">
                     <a href="{{ $idUrl }}" class="{{ $isEn ? 'text-slate hover:text-primary' : 'text-primary' }}">ID</a>

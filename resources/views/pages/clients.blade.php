@@ -25,14 +25,7 @@
             <div class="relative z-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-reveal="up" style="--reveal-delay: 80ms">
             @foreach ($clients as $client)
                 <div class="flex h-28 items-center justify-center rounded-xl border border-ink/10 bg-white px-4">
-                    <img
-                        src="{{ media_url($client->logo_path) }}"
-                        alt="{{ $client->logo_alt ?: $client->name }}"
-                        class="client-logo max-h-12"
-                        loading="lazy"
-                        width="140"
-                        height="48"
-                    >
+                    <x-client-logo :client="$client" variant="grid" />
                 </div>
             @endforeach
             </div>
