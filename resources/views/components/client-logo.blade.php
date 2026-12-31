@@ -8,7 +8,7 @@
     $alt = $clone ? '' : ($client->logo_alt ?: $client->name);
     $imageClass = match (true) {
         $isAdmin => 'h-6 w-auto max-w-[80px] object-contain',
-        $isMarquee => 'client-logo h-10 w-auto max-w-[180px] sm:h-12 sm:max-w-[220px]',
+        $isMarquee => 'client-logo h-10 w-[150px] max-w-none object-contain sm:h-12 sm:w-[190px]',
         default => 'client-logo max-h-12',
     };
     $monogramClass = match (true) {

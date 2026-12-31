@@ -24,8 +24,9 @@
         <div class="site-shell" data-slide-content>
             <div class="relative z-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-reveal="up" style="--reveal-delay: 80ms">
             @foreach ($clients as $client)
-                <div class="flex h-28 items-center justify-center rounded-xl border border-ink/10 bg-white px-4">
+                <div class="flex min-h-36 flex-col items-center justify-center gap-3 rounded-xl border border-ink/10 bg-white px-4 py-5 text-center">
                     <x-client-logo :client="$client" variant="grid" />
+                    <p class="text-balance text-xs font-semibold leading-snug text-ink sm:text-sm">{{ $client->name }}</p>
                 </div>
             @endforeach
             </div>

@@ -17,13 +17,23 @@
             <div class="marquee-track">
                 <div class="marquee-group py-2">
                     @foreach ($clients as $client)
-                        <x-client-logo :client="$client" />
+                        <div class="flex h-[100px] w-[180px] shrink-0 flex-col items-center justify-between sm:h-[112px] sm:w-[220px]">
+                            <div class="flex h-10 w-full items-center justify-center sm:h-12">
+                                <x-client-logo :client="$client" />
+                            </div>
+                            <p class="h-[45px] w-full text-balance text-center text-[11px] font-semibold leading-[1.35] text-slate sm:h-[49px] sm:text-xs">{{ $client->name }}</p>
+                        </div>
                     @endforeach
                 </div>
 
                 <div class="marquee-group marquee-clone py-2" aria-hidden="true">
                     @foreach ($clients as $client)
-                        <x-client-logo :client="$client" :clone="true" />
+                        <div class="flex h-[100px] w-[180px] shrink-0 flex-col items-center justify-between sm:h-[112px] sm:w-[220px]">
+                            <div class="flex h-10 w-full items-center justify-center sm:h-12">
+                                <x-client-logo :client="$client" :clone="true" />
+                            </div>
+                            <p class="h-[45px] w-full text-balance text-center text-[11px] font-semibold leading-[1.35] text-slate sm:h-[49px] sm:text-xs">{{ $client->name }}</p>
+                        </div>
                     @endforeach
                 </div>
             </div>
