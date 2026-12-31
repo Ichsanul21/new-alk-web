@@ -13,7 +13,7 @@
             </div>
         </div>
 
-        <div class="marquee relative overflow-hidden">
+        <div class="marquee relative mt-10 overflow-hidden">
             <div class="marquee-track">
                 <div class="marquee-group py-2">
                     @foreach ($clients as $client)
