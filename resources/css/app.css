@@ -710,11 +710,14 @@ html.split-ready [data-split].is-in .split-word-inner {
     }
 
     [data-fit-screen][data-sheet].fit-hero {
-        top: 0;
+        position: relative;
+        top: auto;
         margin-top: -80px;
         min-height: 100svh;
         padding-top: 80px;
         padding-bottom: 0;
+        transform: none;
+        will-change: auto;
     }
 
     [data-fit-screen].fit-hero {
