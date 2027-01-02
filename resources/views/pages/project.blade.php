@@ -31,7 +31,7 @@
             <x-section-motif :name="$project->icon ?: 'work'" position="right" size="md" opacity="02" />
 
             <div class="relative z-10 mx-auto max-w-[880px]" data-slide-content>
-                <a href="{{ lroute('work') }}" class="inline-flex items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline" data-reveal="up">
+                <a href="{{ lroute('work') }}" class="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline" data-reveal="up">
                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>

@@ -23,7 +23,7 @@
         <x-tech-lines variant="category-list" />
 
         <div class="site-shell" data-slide-content>
-            <a href="{{ lroute('insights') }}" class="mb-8 inline-flex items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline">
+            <a href="{{ lroute('insights') }}" class="mb-8 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline">
                 <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>

@@ -45,28 +45,28 @@
 
         @if ($isModel)
             @if ($meta)
-                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate">{{ $meta }}</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-slate">{{ $meta }}</span>
             @endif
         @else
-            <span class="rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">
+            <span class="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                 {{ __('site.common.sample') }}
             </span>
         @endif
     </div>
 
-    <h3 class="mt-10 font-display text-2xl font-semibold leading-snug text-ink">
+    <h3 class="mt-10 text-balance font-display text-2xl font-semibold leading-snug text-ink">
         @if ($url)
             <a href="{{ $url }}" class="underline-offset-4 hover:text-primary hover:underline">{{ $title }}</a>
         @else
             {{ $title }}
         @endif
     </h3>
-    <p class="mt-3 text-sm leading-relaxed text-slate">{{ $excerpt }}</p>
+    <p class="mt-3 text-pretty text-sm leading-relaxed text-slate">{{ $excerpt }}</p>
 
     @if ($isModel)
         <div class="mt-auto flex items-center justify-between gap-3 pt-6 text-xs text-slate">
             <span>{{ __('site.insights.card_read_time', ['minutes' => $minutes]) }}</span>
-            <a href="{{ $url }}" class="font-semibold text-primary underline-offset-4 hover:underline">{{ __('site.common.read_more') }}</a>
+            <a href="{{ $url }}" class="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">{{ __('site.common.read_more') }}</a>
         </div>
     @endif
 </article>

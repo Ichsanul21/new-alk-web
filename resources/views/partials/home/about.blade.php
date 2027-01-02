@@ -67,7 +67,7 @@
                     <p class="sr-only">{{ $settings?->t('about_lead') ?: __('site.about.lead') }}</p>
                 </div>
 
-                <div class="about-body mt-5 max-w-xl space-y-3 text-sm leading-relaxed text-slate sm:text-base" data-reveal="up" style="--reveal-delay: 150ms">
+                <div class="about-body mt-5 max-w-[65ch] space-y-3 text-pretty text-sm leading-relaxed text-slate sm:text-base" data-reveal="up" style="--reveal-delay: 150ms">
                     <p>{{ $settings?->t('about_body_1') ?: __('site.about.body1') }}</p>
                     <p>{{ $settings?->t('about_body_2') ?: __('site.about.body2') }}</p>
                 </div>
@@ -91,10 +91,10 @@
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-3">
                                         <span class="font-display text-xs font-semibold tracking-[0.16em] text-primary">0{{ $index + 1 }}</span>
-                                        <h3 class="pillar-title font-display text-xl font-semibold text-ink">{{ $pillar['title'] }}</h3>
+                                        <h3 class="pillar-title text-balance font-display text-xl font-semibold text-ink">{{ $pillar['title'] }}</h3>
                                     </div>
-                                    <p class="pillar-lead mt-1 text-sm font-medium text-primary">{{ $pillar['lead'] }}</p>
-                                    <p class="pillar-body mt-2 text-sm leading-relaxed text-slate">{{ $pillar['body'] }}</p>
+                                    <p class="pillar-lead mt-1 text-pretty text-sm font-medium text-primary">{{ $pillar['lead'] }}</p>
+                                    <p class="pillar-body mt-2 max-w-[65ch] text-pretty text-sm leading-relaxed text-slate">{{ $pillar['body'] }}</p>
                                 </div>
                             </div>
                         </article>

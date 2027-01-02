@@ -49,25 +49,25 @@
                     <span class="font-display text-xs font-semibold tracking-[0.16em] text-slate">0{{ $index + 1 }}</span>
                 </div>
 
-                <h3 class="mt-5 font-display text-lg font-semibold leading-snug text-ink">{{ $service['title'] }}</h3>
-                <p class="mt-2 text-sm font-medium text-primary">{{ $service['lead'] }}</p>
-                <p class="mt-3 flex-1 text-sm leading-relaxed text-slate">{{ $service['body'] }}</p>
+                <h3 class="mt-5 text-balance font-display text-lg font-semibold leading-snug text-ink">{{ $service['title'] }}</h3>
+                <p class="mt-2 text-pretty text-sm font-medium text-primary">{{ $service['lead'] }}</p>
+                <p class="mt-3 flex-1 text-pretty text-sm leading-relaxed text-slate">{{ $service['body'] }}</p>
 
                 <ul class="mt-4 space-y-1.5">
                     @foreach ($service['bullets'] as $bullet)
-                        <li class="flex gap-2 text-xs leading-relaxed text-slate">
+                        <li class="flex gap-2 text-pretty text-xs leading-relaxed text-slate">
                             <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
                             {{ $bullet }}
                         </li>
                     @endforeach
                 </ul>
 
-                <p class="service-bestfor mt-4 border-t border-ink/10 pt-3 text-xs leading-relaxed text-slate">
+                <p class="service-bestfor mt-4 border-t border-ink/10 pt-3 text-pretty text-xs leading-relaxed text-slate">
                     <span class="font-semibold text-ink">{{ __('site.services.best_for') }}:</span>
                     {{ $service['best_for'] }}
                 </p>
 
-                <a href="{{ section_anchor('contact') }}" class="service-link mt-4 inline-flex items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline">
+                <a href="{{ section_anchor('contact') }}" class="service-link mt-4 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline">
                     {{ __('site.services.card_cta') }}
                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />

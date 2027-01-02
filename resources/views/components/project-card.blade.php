@@ -61,7 +61,7 @@
         </span>
 
         @if ($badge)
-            <span class="absolute right-4 top-4 max-w-[70%] truncate rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">
+            <span class="absolute right-4 top-4 max-w-[70%] truncate rounded-full bg-white px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                 {{ $badge }}
             </span>
         @endif
@@ -70,7 +70,7 @@
     <div class="project-card-body flex flex-1 flex-col p-5">
         <div class="flex items-center gap-3">
             <x-icon-tile :name="$icon" size="sm" />
-            <h3 class="font-display text-lg font-semibold text-ink">
+            <h3 class="text-balance font-display text-lg font-semibold text-ink">
                 @if ($url)
                     <a href="{{ $url }}" class="underline-offset-4 hover:text-primary hover:underline">{{ $title }}</a>
                 @else
@@ -79,16 +79,16 @@
             </h3>
         </div>
 
-        <p class="mt-3 text-sm leading-relaxed text-slate">{{ $summary }}</p>
+        <p class="mt-3 text-pretty text-sm leading-relaxed text-slate">{{ $summary }}</p>
 
         <ul class="mt-auto flex flex-wrap gap-2 pt-4">
             @foreach ($tags as $tag)
-                <li class="rounded-full border border-ink/10 px-2.5 py-1 text-[10px] font-medium text-slate">{{ $tag }}</li>
+                <li class="rounded-full border border-ink/10 px-2.5 py-1 text-xs font-medium text-slate">{{ $tag }}</li>
             @endforeach
         </ul>
 
         @if ($url)
-            <a href="{{ $url }}" class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline">
+            <a href="{{ $url }}" class="mt-4 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-primary underline-offset-4 hover:underline">
                 {{ __('site.work.card_cta') }}
                 <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />

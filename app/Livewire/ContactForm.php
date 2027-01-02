@@ -22,6 +22,15 @@ class ContactForm extends Component
 
     public bool $submitted = false;
 
+    public function updated(string $property, mixed $value = null): void
+    {
+        if ($this->submitted || ! in_array($property, ['name', 'email', 'phone', 'message'], true)) {
+            return;
+        }
+
+        $this->validateOnly($property, $this->rules());
+    }
+
     public function submit(): void
     {
         if ($this->website !== '') {
@@ -30,12 +39,7 @@ class ContactForm extends Component
             return;
         }
 
-        $validated = $this->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:180'],
-            'phone' => ['nullable', 'string', 'max:40'],
-            'message' => ['required', 'string', 'min:10', 'max:5000'],
-        ]);
+        $validated = $this->validate($this->rules());
 
         $key = 'contact:'.request()->ip();
 
@@ -66,14 +70,24 @@ class ContactForm extends Component
             }
         }
 
-        $this->reset(['name', 'email', 'phone', 'message', 'website']);
         $this->submitted = true;
+        $this->reset(['name', 'email', 'phone', 'message', 'website']);
     }
 
     public function sendAnother(): void
     {
         $this->submitted = false;
         $this->resetValidation();
+    }
+
+    private function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:180'],
+            'phone' => ['nullable', 'string', 'max:40'],
+            'message' => ['required', 'string', 'min:10', 'max:5000'],
+        ];
     }
 
     public function render()

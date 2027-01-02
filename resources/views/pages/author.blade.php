@@ -44,7 +44,7 @@
                 @endif
 
                 @if ($author->linkedin_url)
-                    <a href="{{ $author->linkedin_url }}" target="_blank" rel="noopener" class="mt-4 inline-flex text-xs font-semibold text-primary underline-offset-4 hover:underline">LinkedIn</a>
+                    <a href="{{ $author->linkedin_url }}" target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 items-center text-xs font-semibold text-primary underline-offset-4 hover:underline">LinkedIn</a>
                 @endif
             </div>
         </div>

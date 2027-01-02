@@ -1,7 +1,7 @@
 @props([
     'id',
     'tone' => 'paper',
-    'eyebrow',
+    'eyebrow' => null,
     'title',
     'intro' => null,
     'icon' => null,
@@ -32,16 +32,18 @@
     <div class="site-shell section-pad" data-slide-content>
         <div class="section-head" data-reveal="up">
             <div>
-                <p class="eyebrow">
-                    @if ($icon)
-                        <x-icon-tile :name="$icon" size="sm" />
-                    @endif
-                    {{ $eyebrow }}
-                </p>
-                <h2 class="section-title" data-split>{{ $title }}</h2>
+                @if ($eyebrow)
+                    <p class="eyebrow">
+                        @if ($icon)
+                            <x-icon-tile :name="$icon" size="sm" />
+                        @endif
+                        {{ $eyebrow }}
+                    </p>
+                @endif
+                <h2 class="section-title {{ $eyebrow ? '' : 'mt-0' }}" data-split>{{ $title }}</h2>
             </div>
             @if ($intro)
-                <p class="section-intro">{{ $intro }}</p>
+                <p class="section-intro text-pretty">{{ $intro }}</p>
             @endif
         </div>
 

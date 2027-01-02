@@ -30,13 +30,13 @@
     @endif
 </head>
 <body class="min-h-screen antialiased">
-    <a href="#main" class="sr-only z-50 bg-primary px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+    <a href="#main" data-menu-background class="sr-only z-50 bg-primary px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         {{ __('site.nav.skip') }}
     </a>
 
     <x-site-header />
 
-    <main id="main" class="relative z-10">
+    <main id="main" data-menu-background class="relative z-10">
         @yield('content')
     </main>
 

@@ -323,6 +323,39 @@ class FrontendTest extends TestCase
         $this->assertSame(0, ContactMessage::count());
     }
 
+    public function test_contact_form_marks_required_fields_and_associates_errors(): void
+    {
+        Livewire::test(ContactForm::class)
+            ->call('submit')
+            ->assertHasErrors(['name', 'email', 'message'])
+            ->assertSeeHtml('aria-required="true"')
+            ->assertSeeHtml('id="contact-name-error"')
+            ->assertSeeHtml('aria-describedby="contact-name-error"')
+            ->assertSeeHtml('aria-invalid="true"')
+            ->assertSeeHtml('role="alert"');
+    }
+
+    public function test_contact_form_validates_on_blur(): void
+    {
+        Livewire::test(ContactForm::class)
+            ->set('email', 'not-an-email')
+            ->assertHasErrors(['email'])
+            ->assertSeeHtml('id="contact-email-error"');
+    }
+
+    public function test_contact_form_success_is_announced(): void
+    {
+        Livewire::test(ContactForm::class)
+            ->set('name', 'Test User')
+            ->set('email', 'test@example.com')
+            ->set('message', 'This message confirms the success state is announced.')
+            ->call('submit')
+            ->assertHasNoErrors()
+            ->assertSeeHtml('role="status"')
+            ->assertSeeHtml('aria-live="polite"')
+            ->assertSeeHtml('tabindex="-1"');
+    }
+
     public function test_contact_form_queues_an_admin_notification(): void
     {
         Mail::fake();

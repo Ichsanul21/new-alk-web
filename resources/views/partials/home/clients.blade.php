@@ -7,7 +7,7 @@
                     {{ __('site.clients.heading') }}
                 </h2>
 
-                <a href="{{ lroute('clients') }}" class="shrink-0 text-xs font-semibold text-primary underline-offset-4 hover:underline">
+                <a href="{{ lroute('clients') }}" class="inline-flex min-h-11 shrink-0 items-center text-xs font-semibold text-primary underline-offset-4 hover:underline">
                     {{ __('site.clients.cta') }}
                 </a>
             </div>
@@ -21,7 +21,7 @@
                             <div class="flex h-10 w-full items-center justify-center sm:h-12">
                                 <x-client-logo :client="$client" />
                             </div>
-                            <p class="h-[45px] w-full text-balance text-center text-[11px] font-semibold leading-[1.35] text-slate sm:h-[49px] sm:text-xs">{{ $client->name }}</p>
+                            <p class="h-[45px] w-full text-balance text-center text-xs font-semibold leading-[1.35] text-slate sm:h-[49px] sm:text-sm">{{ $client->name }}</p>
                         </div>
                     @endforeach
                 </div>
@@ -32,7 +32,7 @@
                             <div class="flex h-10 w-full items-center justify-center sm:h-12">
                                 <x-client-logo :client="$client" :clone="true" />
                             </div>
-                            <p class="h-[45px] w-full text-balance text-center text-[11px] font-semibold leading-[1.35] text-slate sm:h-[49px] sm:text-xs">{{ $client->name }}</p>
+                            <p class="h-[45px] w-full text-balance text-center text-xs font-semibold leading-[1.35] text-slate sm:h-[49px] sm:text-sm">{{ $client->name }}</p>
                         </div>
                     @endforeach
                 </div>

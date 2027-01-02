@@ -21,6 +21,7 @@
                 <div class="mt-7 flex flex-wrap items-center gap-4" data-reveal="up" style="--reveal-delay: 180ms">
                     <a href="{{ whatsapp_url() }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-[8px] bg-white px-6 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary">
                         {{ __('site.contact.whatsapp') }}
+                        <span class="sr-only">{{ __('site.common.new_tab') }}</span>
                     </a>
                 </div>
 

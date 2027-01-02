@@ -25,7 +25,7 @@
                     <span class="block">{{ $settings?->t('hero_title_bottom') ?: __('site.hero.title_bottom') }}</span>
                 </h1>
 
-                <p class="mt-5 max-w-xl text-base leading-relaxed text-slate sm:text-lg" data-reveal="up" style="--reveal-delay: 140ms">
+                <p class="mt-5 max-w-xl text-pretty text-base leading-relaxed text-slate sm:text-lg" data-reveal="up" style="--reveal-delay: 140ms">
                     {{ $settings?->t('hero_subhead') ?: __('site.hero.subhead') }}
                 </p>
 

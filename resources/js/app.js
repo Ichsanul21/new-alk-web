@@ -28,6 +28,59 @@ document.addEventListener('alpine:init', () => {
             window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         },
     }));
+
+    Alpine.data('mobileMenu', () => ({
+        previousFocus: null,
+
+        init() {
+            this.$watch('$store.ui.menuOpen', (open) => {
+                this.setPageInert(open);
+
+                if (open) {
+                    this.previousFocus = document.activeElement;
+                    this.$nextTick(() => {
+                        this.$el.querySelector('[data-menu-initial-focus]')?.focus();
+                    });
+                } else {
+                    const target = this.previousFocus ?? document.querySelector('[data-menu-trigger]');
+                    this.previousFocus = null;
+                    this.$nextTick(() => {
+                        target?.focus();
+                    });
+                }
+            });
+        },
+
+        setPageInert(open) {
+            document.body.classList.toggle('overflow-hidden', open);
+            document.querySelectorAll('[data-menu-background]').forEach((element) => {
+                element.inert = open;
+            });
+        },
+
+        trapTab(event) {
+            const focusable = [
+                ...this.$el.querySelectorAll(
+                    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+                ),
+            ].filter((element) => element.getClientRects().length > 0);
+
+            if (focusable.length === 0) {
+                return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        },
+    }));
 });
 
 document.addEventListener('click', (event) => {

@@ -16,9 +16,9 @@
     <div class="process-grid mt-12 grid gap-4 md:grid-cols-4">
         @foreach (__('site.process_steps') as $index => $step)
             <article class="process-step flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-5" data-reveal="left" style="--reveal-delay: {{ $index * 80 }}ms">
-                <span class="process-step-number inline-flex items-center self-start rounded-full bg-primary/10 px-2.5 py-1 font-display text-[0.6875rem] font-semibold tracking-[0.16em] text-primary">0{{ $index + 1 }}</span>
-                <h3 class="mt-3 font-display text-lg font-semibold text-ink">{{ $step['title'] }}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-slate">{{ $step['body'] }}</p>
+                <span class="process-step-number inline-flex items-center self-start rounded-full bg-primary/10 px-2.5 py-1 font-display text-xs font-semibold tracking-[0.16em] text-primary">0{{ $index + 1 }}</span>
+                <h3 class="mt-3 text-balance font-display text-lg font-semibold text-ink">{{ $step['title'] }}</h3>
+                <p class="mt-2 text-pretty text-sm leading-relaxed text-slate">{{ $step['body'] }}</p>
             </article>
         @endforeach
     </div>
@@ -31,7 +31,7 @@
                     <x-icon-tile :name="$capabilityIcons[$index]" size="sm" />
                     <div>
                         <p class="text-sm font-semibold text-ink">{{ $capability['title'] }}</p>
-                        <p class="mt-1 text-sm leading-relaxed text-slate">{{ $capability['body'] }}</p>
+                        <p class="mt-1 text-pretty text-sm leading-relaxed text-slate">{{ $capability['body'] }}</p>
                     </div>
                 </div>
             @endforeach
